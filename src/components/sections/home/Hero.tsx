@@ -92,7 +92,15 @@ export default function Hero() {
               rel='noopener noreferrer'
               className='flex-1 sm:flex-none inline-flex items-center justify-center h-12 px-4 sm:px-7 whitespace-nowrap rounded-full border-[1.5px] border-ink font-medium transition-colors hover:bg-ink hover:text-white'
             >
-              Портфолио ↗
+              Портфолио
+              {/* Стрелка svg, а не символ «↗»: iOS рисует его эмодзи в синей рамке */}
+              <svg
+                aria-hidden='true'
+                viewBox='0 0 16 16'
+                className='ml-2 w-3.5 h-3.5 fill-none stroke-current stroke-2'
+              >
+                <path d='M4 12 12 4M5.5 4H12v6.5' strokeLinecap='round' strokeLinejoin='round' />
+              </svg>
             </a>
           </div>
         </div>
