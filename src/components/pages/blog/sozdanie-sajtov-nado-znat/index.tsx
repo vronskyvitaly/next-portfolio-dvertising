@@ -23,28 +23,8 @@ export function SozdanieSajtovNadoZnatPage() {
         type='application/ld+json'
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <main className='min-h-screen bg-[#0a0a0a] text-white'>
-        {/* Фоновая сетка */}
-        <div
-          aria-hidden='true'
-          className='fixed inset-0 pointer-events-none'
-          style={{
-            backgroundImage:
-              'radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px)',
-            backgroundSize: '32px 32px'
-          }}
-        />
-        <div
-          aria-hidden='true'
-          className='fixed top-0 left-1/2 -translate-x-1/2 w-175 h-100 rounded-full pointer-events-none'
-          style={{
-            background:
-              'radial-gradient(circle, rgba(0,112,243,0.06) 0%, rgba(125,44,200,0.04) 50%, transparent 70%)',
-            filter: 'blur(80px)'
-          }}
-        />
-
-        <div className='relative z-10 max-w-3xl mx-auto px-6 py-16 sm:py-24'>
+      <main>
+        <div className='max-w-3xl mx-auto px-4 sm:px-6 py-12 sm:py-16'>
           <BlogBreadcrumbs path={URL_PATH} />
 
           {/* Шапка статьи */}
@@ -52,36 +32,24 @@ export function SozdanieSajtovNadoZnatPage() {
             <div className='flex flex-wrap gap-2 mb-6'>
               <span
                 className='text-xs px-3 py-1 rounded-full'
-                style={{
-                  border: '1px solid rgba(0,112,243,0.35)',
-                  background: 'rgba(0,112,243,0.1)',
-                  color: '#60a5fa'
-                }}
+                style={{ background: '#f5f5f5', color: '#111' }}
               >
                 Разработка
               </span>
-              <span className='text-xs px-3 py-1 rounded-full border border-white/10 text-gray-500'>
+              <span className='text-xs px-3 py-1 rounded-full border border-line text-mute'>
                 {publishedFormatted}
               </span>
-              <span className='text-xs px-3 py-1 rounded-full border border-white/10 text-gray-500'>
+              <span className='text-xs px-3 py-1 rounded-full border border-line text-mute'>
                 12 мин чтения
               </span>
             </div>
 
-            <h1 className='text-3xl sm:text-4xl md:text-5xl font-bold leading-tight tracking-tight mb-6'>
+            <h1 className='display text-[clamp(2.5rem,6vw,4.75rem)] leading-[1.02]! mb-8'>
               Создать сайт сейчас{' '}
-              <span
-                className='bg-clip-text text-transparent'
-                style={{
-                  backgroundImage:
-                    'linear-gradient(90deg, #0070f3, #00d4ff, #7d2cc8)'
-                }}
-              >
-                легко. Но это ещё не сайт.
-              </span>
+              <span className='text-outline'>легко. Но это ещё не сайт.</span>
             </h1>
 
-            <p className='text-lg text-gray-400 leading-relaxed'>
+            <p className='text-lg text-mute leading-relaxed'>
               No-code платформы, ИИ-конструкторы и шаблоны сделали создание
               сайта доступным каждому. Но между «сделал сайт» и «сайт работает»
               — пропасть. Разбираю, что именно нужно знать, чтобы сайт реально
@@ -89,10 +57,10 @@ export function SozdanieSajtovNadoZnatPage() {
             </p>
           </header>
 
-          <article className='space-y-14 text-gray-300 leading-relaxed'>
+          <article className='space-y-14 text-[#333] leading-relaxed'>
             {/* Хук — проблема */}
             <section>
-              <h2 className='text-2xl font-bold text-white mb-4'>
+              <h2 className='text-2xl font-medium text-ink mb-4'>
                 Каждый второй владелец малого бизнеса сделал сайт сам. И почти
                 никто не знает, почему он не работает.
               </h2>
@@ -115,13 +83,12 @@ export function SozdanieSajtovNadoZnatPage() {
                 запрос пользователя.
               </p>
               <div
-                className='p-5 rounded-2xl'
+                className='p-5'
                 style={{
-                  background: 'rgba(0,112,243,0.08)',
-                  border: '1px solid rgba(0,112,243,0.2)'
+                  background: '#f5f5f5'
                 }}
               >
-                <p className='text-blue-200 font-medium leading-relaxed'>
+                <p className='text-ink font-medium leading-relaxed'>
                   Проблема не в том, что конструкторы плохие. Проблема в том,
                   что они дают молоток, но не объясняют архитектуру. Можно
                   построить дом с молотком — но только если знаешь, что строишь.
@@ -131,7 +98,7 @@ export function SozdanieSajtovNadoZnatPage() {
 
             {/* Почему кажется легко */}
             <section>
-              <h2 className='text-2xl font-bold text-white mb-4'>
+              <h2 className='text-2xl font-medium text-ink mb-4'>
                 Почему создавать сайты сейчас действительно легко
               </h2>
               <p className='mb-4'>
@@ -159,20 +126,17 @@ export function SozdanieSajtovNadoZnatPage() {
                 ].map(item => (
                   <div
                     key={item.title}
-                    className='flex gap-4 p-4 rounded-xl'
-                    style={{
-                      border: '1px solid rgba(255,255,255,0.07)',
-                      background: 'rgba(255,255,255,0.025)'
-                    }}
+                    className='flex gap-4 p-4'
+                    style={{ background: '#f5f5f5' }}
                   >
-                    <span className='text-blue-400 mt-0.5 shrink-0 font-bold'>
+                    <span className='text-ink mt-0.5 shrink-0 font-bold'>
                       →
                     </span>
                     <div>
-                      <p className='font-semibold text-white mb-0.5'>
+                      <p className='font-semibold text-ink mb-0.5'>
                         {item.title}
                       </p>
-                      <p className='text-sm text-gray-400'>{item.desc}</p>
+                      <p className='text-sm text-mute'>{item.desc}</p>
                     </div>
                   </div>
                 ))}
@@ -182,7 +146,7 @@ export function SozdanieSajtovNadoZnatPage() {
                 Но внешний вид — это меньше трети того, что делает сайт{' '}
                 <Link
                   href={BLOG_ROUTES.zachemBiznesuSajt}
-                  className='text-blue-300 hover:text-blue-200 underline underline-offset-2'
+                  className='text-ink hover:text-mute underline underline-offset-2'
                 >
                   рабочим инструментом для бизнеса
                 </Link>
@@ -192,7 +156,7 @@ export function SozdanieSajtovNadoZnatPage() {
 
             {/* Мифы */}
             <section>
-              <h2 className='text-2xl font-bold text-white mb-4'>
+              <h2 className='text-2xl font-medium text-ink mb-4'>
                 4 заблуждения, из-за которых сайты не работают
               </h2>
               <p className='mb-6'>
@@ -203,17 +167,14 @@ export function SozdanieSajtovNadoZnatPage() {
                 {misconceptions.map(item => (
                   <div
                     key={item.myth}
-                    className='p-5 rounded-2xl'
-                    style={{
-                      border: '1px solid rgba(255,255,255,0.07)',
-                      background: 'rgba(255,255,255,0.025)'
-                    }}
+                    className='p-5'
+                    style={{ background: '#f5f5f5' }}
                   >
-                    <p className='font-semibold text-white mb-2'>
-                      <span className='text-red-400 mr-2'>✗</span>
+                    <p className='font-semibold text-ink mb-2'>
+                      <span className='text-red-600 mr-2'>✗</span>
                       {item.myth}
                     </p>
-                    <p className='text-sm text-gray-400 leading-relaxed'>
+                    <p className='text-sm text-mute leading-relaxed'>
                       {item.reality}
                     </p>
                   </div>
@@ -223,25 +184,24 @@ export function SozdanieSajtovNadoZnatPage() {
 
             {/* Что реально важно знать */}
             <section>
-              <h2 className='text-2xl font-bold text-white mb-4'>
+              <h2 className='text-2xl font-medium text-ink mb-4'>
                 Что нужно знать, чтобы сайт работал
               </h2>
               <p className='mb-8'>
                 <Link
                   href={ROUTES.services}
-                  className='text-blue-300 hover:text-blue-200 underline underline-offset-2'
+                  className='text-ink hover:text-mute underline underline-offset-2'
                 >
                   Профессиональная разработка сайтов
                 </Link>{' '}
-                — это не про «написать
-                красивый код». Это про знания в четырёх ключевых областях,
-                каждая из которых влияет на результат:
+                — это не про «написать красивый код». Это про знания в четырёх
+                ключевых областях, каждая из которых влияет на результат:
               </p>
               <div className='space-y-6'>
                 {professionalKnowledge.map(area => (
                   <div
                     key={area.area}
-                    className='p-6 rounded-2xl'
+                    className='p-6'
                     style={{
                       background: area.color,
                       border: `1px solid ${area.borderColor}`
@@ -260,7 +220,7 @@ export function SozdanieSajtovNadoZnatPage() {
                       {area.details.map(detail => (
                         <li
                           key={detail}
-                          className='flex items-start gap-2 text-sm text-gray-300'
+                          className='flex items-start gap-2 text-sm text-[#333]'
                         >
                           <span
                             className='mt-0.5 shrink-0'
@@ -279,7 +239,7 @@ export function SozdanieSajtovNadoZnatPage() {
 
             {/* Таблица сравнения */}
             <section>
-              <h2 className='text-2xl font-bold text-white mb-4'>
+              <h2 className='text-2xl font-medium text-ink mb-4'>
                 Конструктор vs профессиональная разработка: честное сравнение
               </h2>
               <p className='mb-6'>
@@ -288,14 +248,14 @@ export function SozdanieSajtovNadoZnatPage() {
                 бизнес, будь то{' '}
                 <Link
                   href={SERVICE_ROUTES.lending}
-                  className='text-blue-300 hover:text-blue-200 underline underline-offset-2'
+                  className='text-ink hover:text-mute underline underline-offset-2'
                 >
                   лендинг
                 </Link>{' '}
                 или{' '}
                 <Link
                   href={SERVICE_ROUTES.corporate}
-                  className='text-blue-300 hover:text-blue-200 underline underline-offset-2'
+                  className='text-ink hover:text-mute underline underline-offset-2'
                 >
                   корпоративный сайт
                 </Link>
@@ -307,30 +267,30 @@ export function SozdanieSajtovNadoZnatPage() {
                     <tr
                       className='text-left'
                       style={{
-                        borderBottom: '1px solid rgba(255,255,255,0.08)'
+                        borderBottom: '1px solid #e5e5e5'
                       }}
                     >
-                      <th className='py-3 pr-4 text-gray-400 font-medium w-32'>
+                      <th className='py-3 pr-4 text-mute font-medium w-32'>
                         Критерий
                       </th>
-                      <th className='py-3 pr-4 text-gray-400 font-medium'>
+                      <th className='py-3 pr-4 text-mute font-medium'>
                         Конструктор
                       </th>
-                      <th className='py-3 text-gray-400 font-medium'>
+                      <th className='py-3 text-mute font-medium'>
                         Профессионал
                       </th>
                     </tr>
                   </thead>
-                  <tbody className='divide-y divide-white/5'>
+                  <tbody className='divide-y divide-line'>
                     {diffTable.map(row => (
                       <tr key={row.aspect}>
-                        <td className='py-4 pr-4 font-medium text-white align-top'>
+                        <td className='py-4 pr-4 font-medium text-ink align-top'>
                           {row.aspect}
                         </td>
-                        <td className='py-4 pr-4 text-gray-400 align-top'>
+                        <td className='py-4 pr-4 text-mute align-top'>
                           {row.constructor}
                         </td>
-                        <td className='py-4 text-gray-300 align-top'>
+                        <td className='py-4 text-[#333] align-top'>
                           {row.professional}
                         </td>
                       </tr>
@@ -342,17 +302,16 @@ export function SozdanieSajtovNadoZnatPage() {
 
             {/* Inline CTA 1 */}
             <div
-              className='flex flex-col sm:flex-row items-start sm:items-center gap-4 p-5 rounded-2xl'
+              className='flex flex-col sm:flex-row items-start sm:items-center gap-4 p-5'
               style={{
-                background: 'rgba(0,112,243,0.07)',
-                border: '1px solid rgba(0,112,243,0.2)'
+                background: '#f5f5f5'
               }}
             >
               <div className='flex-1'>
-                <p className='font-semibold text-white mb-1'>
+                <p className='font-semibold text-ink mb-1'>
                   Хотите знать, насколько хорошо работает ваш текущий сайт?
                 </p>
-                <p className='text-sm text-gray-400'>
+                <p className='text-sm text-mute'>
                   Сделаю быстрый технический аудит — бесплатно. Скажу честно,
                   что мешает приносить клиентов.
                 </p>
@@ -361,9 +320,9 @@ export function SozdanieSajtovNadoZnatPage() {
                 href='https://t.me/vitalyvronsky'
                 target='_blank'
                 rel='noopener noreferrer'
-                className='shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white transition-all hover:scale-105 whitespace-nowrap'
+                className='shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white transition-all whitespace-nowrap'
                 style={{
-                  background: 'linear-gradient(135deg, #0070f3, #7d2cc8)'
+                  background: '#111'
                 }}
               >
                 Написать →
@@ -372,7 +331,7 @@ export function SozdanieSajtovNadoZnatPage() {
 
             {/* Реальные примеры что ломается */}
             <section>
-              <h2 className='text-2xl font-bold text-white mb-4'>
+              <h2 className='text-2xl font-medium text-ink mb-4'>
                 Что реально ломается — из практики
               </h2>
               <p className='mb-6'>
@@ -410,17 +369,14 @@ export function SozdanieSajtovNadoZnatPage() {
                 ].map(ex => (
                   <div
                     key={ex.problem}
-                    className='p-5 rounded-xl'
-                    style={{
-                      border: '1px solid rgba(255,100,100,0.15)',
-                      background: 'rgba(255,100,100,0.04)'
-                    }}
+                    className='p-5'
+                    style={{ background: '#f5f5f5' }}
                   >
-                    <p className='font-semibold text-white mb-1.5'>
-                      <span className='text-red-400 mr-2'>⚠</span>
+                    <p className='font-semibold text-ink mb-1.5'>
+                      <span className='text-red-600 mr-2'>⚠</span>
                       {ex.problem}
                     </p>
-                    <p className='text-sm text-gray-400 leading-relaxed'>
+                    <p className='text-sm text-mute leading-relaxed'>
                       {ex.detail}
                     </p>
                   </div>
@@ -430,7 +386,7 @@ export function SozdanieSajtovNadoZnatPage() {
 
             {/* Когда конструктор ок, а когда нет */}
             <section>
-              <h2 className='text-2xl font-bold text-white mb-4'>
+              <h2 className='text-2xl font-medium text-ink mb-4'>
                 Когда конструктора достаточно, а когда нет
               </h2>
               <p className='mb-6'>
@@ -439,16 +395,15 @@ export function SozdanieSajtovNadoZnatPage() {
               </p>
               <div className='grid sm:grid-cols-2 gap-4'>
                 <div
-                  className='p-5 rounded-2xl'
+                  className='p-5'
                   style={{
-                    background: 'rgba(0,200,100,0.05)',
-                    border: '1px solid rgba(0,200,100,0.15)'
+                    background: '#f5f5f5'
                   }}
                 >
-                  <h3 className='font-semibold text-green-400 mb-3'>
+                  <h3 className='font-semibold text-ink mb-3'>
                     Конструктор подойдёт, если:
                   </h3>
-                  <ul className='space-y-2 text-sm text-gray-400'>
+                  <ul className='space-y-2 text-sm text-mute'>
                     {[
                       'Тест гипотезы или MVP — быстро и дёшево',
                       'Личная визитка с контактами',
@@ -457,25 +412,22 @@ export function SozdanieSajtovNadoZnatPage() {
                       'Сайт-событие на 1–2 месяца'
                     ].map(item => (
                       <li key={item} className='flex items-start gap-2'>
-                        <span className='text-green-400 mt-0.5 shrink-0'>
-                          ✓
-                        </span>
+                        <span className='text-ink mt-0.5 shrink-0'>✓</span>
                         {item}
                       </li>
                     ))}
                   </ul>
                 </div>
                 <div
-                  className='p-5 rounded-2xl'
+                  className='p-5'
                   style={{
-                    background: 'rgba(255,100,100,0.05)',
-                    border: '1px solid rgba(255,100,100,0.15)'
+                    background: '#f5f5f5'
                   }}
                 >
-                  <h3 className='font-semibold text-red-400 mb-3'>
+                  <h3 className='font-semibold text-red-600 mb-3'>
                     Нужен разработчик, если:
                   </h3>
-                  <ul className='space-y-2 text-sm text-gray-400'>
+                  <ul className='space-y-2 text-sm text-mute'>
                     {[
                       'Сайт должен приносить клиентов из Google/Яндекс',
                       'Нужна уникальная функциональность или интеграции',
@@ -484,7 +436,7 @@ export function SozdanieSajtovNadoZnatPage() {
                       'Планируете развивать сайт годами'
                     ].map(item => (
                       <li key={item} className='flex items-start gap-2'>
-                        <span className='text-red-400 mt-0.5 shrink-0'>✗</span>
+                        <span className='text-red-600 mt-0.5 shrink-0'>✗</span>
                         {item}
                       </li>
                     ))}
@@ -495,21 +447,18 @@ export function SozdanieSajtovNadoZnatPage() {
 
             {/* FAQ */}
             <section>
-              <h2 className='text-2xl font-bold text-white mb-6'>
+              <h2 className='text-2xl font-medium text-ink mb-6'>
                 Частые вопросы
               </h2>
               <div className='space-y-4'>
                 {faq.map(item => (
                   <div
                     key={item.q}
-                    className='p-5 rounded-2xl'
-                    style={{
-                      border: '1px solid rgba(255,255,255,0.07)',
-                      background: 'rgba(255,255,255,0.025)'
-                    }}
+                    className='p-5'
+                    style={{ background: '#f5f5f5' }}
                   >
-                    <h3 className='font-semibold text-white mb-2'>{item.q}</h3>
-                    <p className='text-sm text-gray-400 leading-relaxed'>
+                    <h3 className='font-semibold text-ink mb-2'>{item.q}</h3>
+                    <p className='text-sm text-mute leading-relaxed'>
                       {item.a}
                     </p>
                   </div>
@@ -520,14 +469,13 @@ export function SozdanieSajtovNadoZnatPage() {
 
           {/* Итог */}
           <div
-            className='mt-14 p-6 rounded-2xl'
+            className='mt-14 p-6'
             style={{
-              background: 'rgba(255,255,255,0.025)',
-              border: '1px solid rgba(255,255,255,0.07)'
+              background: '#f5f5f5'
             }}
           >
-            <h2 className='text-xl font-bold text-white mb-3'>Итог</h2>
-            <p className='text-gray-400 leading-relaxed text-sm'>
+            <h2 className='text-xl font-bold text-ink mb-3'>Итог</h2>
+            <p className='text-mute leading-relaxed text-sm'>
               Создать сайт сейчас действительно просто. Но «сделал сайт» и «сайт
               работает» — это разные вещи. Конструктор даёт инструмент.
               Профессиональные знания — HTML-семантику, оптимизацию скорости,
@@ -539,17 +487,15 @@ export function SozdanieSajtovNadoZnatPage() {
 
           {/* CTA */}
           <div
-            className='mt-10 p-8 sm:p-10 rounded-3xl text-center'
+            className='mt-10 p-8 sm:p-10 text-center'
             style={{
-              background:
-                'linear-gradient(135deg, rgba(0,112,243,0.12), rgba(125,44,200,0.12))',
-              border: '1px solid rgba(0,112,243,0.25)'
+              background: '#f5f5f5'
             }}
           >
-            <h2 className='text-2xl font-bold text-white mb-3'>
+            <h2 className='text-2xl font-medium text-ink mb-3'>
               Нужен сайт, который реально работает?
             </h2>
-            <p className='text-gray-400 mb-8 max-w-md mx-auto'>
+            <p className='text-mute mb-8 max-w-md mx-auto'>
               Разрабатываю сайты и веб-приложения с фокусом на скорость, SEO и
               конверсию. Начнём с бесплатного аудита вашей текущей ситуации —
               даже если сайта ещё нет.
@@ -558,10 +504,9 @@ export function SozdanieSajtovNadoZnatPage() {
               href='https://t.me/vitalyvronsky'
               target='_blank'
               rel='noopener noreferrer'
-              className='inline-flex items-center gap-2 px-8 py-4 rounded-full font-semibold text-white transition-all hover:scale-105'
+              className='inline-flex items-center gap-2 px-8 py-4 rounded-full font-semibold text-white transition-all'
               style={{
-                background: 'linear-gradient(135deg, #0070f3, #7d2cc8)',
-                boxShadow: '0 0 32px rgba(0,112,243,0.4)'
+                background: '#111'
               }}
             >
               Написать в Telegram →
@@ -569,10 +514,10 @@ export function SozdanieSajtovNadoZnatPage() {
           </div>
 
           {/* Нижняя навигация */}
-          <div className='mt-12 pt-8 border-t border-white/8 flex flex-wrap gap-6'>
+          <div className='mt-12 pt-8 border-t border-line flex flex-wrap gap-6'>
             <Link
               href={ROUTES.home}
-              className='inline-flex items-center gap-2 text-sm text-gray-500 hover:text-gray-300 transition-colors'
+              className='inline-flex items-center gap-2 text-sm text-mute hover:text-ink transition-colors'
             >
               <svg width='16' height='16' viewBox='0 0 16 16' fill='none'>
                 <path
@@ -587,7 +532,7 @@ export function SozdanieSajtovNadoZnatPage() {
             </Link>
             <Link
               href={BLOG_ROUTES.avtomatizaciyaBiznesa}
-              className='inline-flex items-center gap-2 text-sm text-gray-500 hover:text-gray-300 transition-colors'
+              className='inline-flex items-center gap-2 text-sm text-mute hover:text-ink transition-colors'
             >
               Читать: автоматизация бизнеса
               <svg width='16' height='16' viewBox='0 0 16 16' fill='none'>

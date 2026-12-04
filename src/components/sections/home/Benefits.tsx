@@ -1,36 +1,46 @@
+import TelegramIcon from '@/components/ui/TelegramIcon'
+import { contacts } from '@/config/contacts'
 import { benefits } from '@/common/data/sections/home/benefits'
 
-// Без верхнего отступа: на главной идёт сразу после Services с тем же фоном,
-// и два отступа подряд давали слишком большой разрыв
 export default function Benefits() {
   return (
-    <section id='benefits' className='pb-14 sm:pb-24 px-6 bg-[#0d0d0d]'>
-      <div className='max-w-6xl mx-auto'>
-        <div className='text-center mb-16'>
-          <h2 className='text-3xl sm:text-4xl font-bold text-white mb-4'>
-            Почему выбирают меня
-          </h2>
-          <p className='text-gray-400 text-lg max-w-xl mx-auto'>
-            Работаю так, чтобы клиенты возвращались снова
-          </p>
-        </div>
+    <section
+      id='benefits'
+      className='mt-14 sm:mt-24 bg-ink text-white px-4 sm:px-[3vw] py-16 sm:py-32'
+    >
+      <h2 className='display text-[clamp(3rem,10vw,10rem)]'>
+        Одна задача.
+        <br />
+        <span className='text-outline [--stroke:#fff]'>Один исполнитель.</span>
+      </h2>
 
-        <div className='grid sm:grid-cols-2 lg:grid-cols-3 gap-6'>
-          {benefits.map(benefit => (
-            <div
-              key={benefit.title}
-              className='p-6 rounded-2xl border border-white/8 bg-white/3 hover:bg-white/5 transition-colors'
-            >
-              <div className='text-3xl mb-4'>{benefit.icon}</div>
-              <h3 className='text-base font-semibold text-white mb-2'>
-                {benefit.title}
-              </h3>
-              <p className='text-sm text-gray-400 leading-relaxed'>
-                {benefit.description}
-              </p>
-            </div>
-          ))}
-        </div>
+      <div className='mt-8 flex flex-wrap items-end justify-between gap-x-10 gap-y-6'>
+        <p className='max-w-xl text-base sm:text-lg text-[#bdbdbd] leading-relaxed'>
+          Работаю официально как самозанятый: договор и чек на каждую оплату. Клиенты — из России и других стран. Вы общаетесь
+          напрямую с разработчиком, без менеджеров и испорченного телефона.
+        </p>
+        <a
+          href={contacts.telegram}
+          target='_blank'
+          rel='noopener noreferrer'
+          className='inline-flex items-center justify-center gap-2.5 h-12 px-7 rounded-full bg-white text-ink font-medium whitespace-nowrap transition-colors hover:bg-[#d9d9d9]'
+        >
+          <TelegramIcon />
+          Консультация в Telegram
+        </a>
+      </div>
+
+      <div className='mt-14 sm:mt-20 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10'>
+        {benefits.map(benefit => (
+          <div key={benefit.title} className='border-t-2 border-white pt-4'>
+            <h3 className='display text-[1.75rem] leading-none! mb-3'>
+              {benefit.title}
+            </h3>
+            <p className='text-[15px] text-[#bdbdbd] leading-relaxed'>
+              {benefit.description}
+            </p>
+          </div>
+        ))}
       </div>
     </section>
   )

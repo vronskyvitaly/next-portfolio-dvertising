@@ -8,7 +8,7 @@ import { LEGAL_ROUTES } from '@/config/routes'
 type Status = 'idle' | 'sending' | 'done' | 'error'
 
 const inputClass =
-  'w-full rounded-xl bg-white/4 border border-white/10 px-4 py-3 text-white placeholder:text-[#555] outline-none transition-colors focus:border-purple-500/50 focus:bg-white/6'
+  'w-full bg-soft border border-line px-4 py-3 text-ink placeholder:text-mute outline-none transition-colors focus:border-ink focus:bg-soft'
 
 export default function LeadForm({
   title = 'Оставьте заявку — отвечу в течение дня',
@@ -58,18 +58,18 @@ export default function LeadForm({
   if (status === 'done') {
     return (
       <div
-        className='rounded-2xl p-8 text-center'
+        className='p-8 text-center'
         style={{
-          background:
-            'linear-gradient(145deg, rgba(125,44,200,0.12) 0%, rgba(0,112,243,0.08) 100%)',
-          border: '1px solid rgba(125,44,200,0.25)'
+          background: '#f5f5f5'
         }}
       >
         <div className='text-2xl mb-3' aria-hidden='true'>
           ✓
         </div>
-        <h3 className='text-xl font-semibold text-white mb-2'>Заявка отправлена</h3>
-        <p className='text-sm text-gray-400 mb-6'>
+        <h3 className='text-xl font-semibold text-ink mb-2'>
+          Заявка отправлена
+        </h3>
+        <p className='text-sm text-mute mb-6'>
           Свяжусь с вами в течение рабочего дня. Если вопрос срочный — напишите
           в Telegram, там отвечаю быстрее.
         </p>
@@ -78,7 +78,7 @@ export default function LeadForm({
           target='_blank'
           rel='noopener noreferrer'
           className='inline-flex items-center justify-center px-6 py-3 rounded-xl text-sm font-semibold text-white transition-opacity hover:opacity-90'
-          style={{ background: 'linear-gradient(135deg, #0070f3, #1d9bf0)' }}
+          style={{ background: '#111' }}
         >
           Написать в Telegram →
         </a>
@@ -88,16 +88,18 @@ export default function LeadForm({
 
   return (
     <div
-      className='rounded-2xl p-6 sm:p-8'
-      style={{ background: '#111', border: '1px solid rgba(255,255,255,0.07)' }}
+      className='p-6 sm:p-8'
+      style={{ background: '#ffffff', border: '1px solid #e5e5e5' }}
     >
-      <h3 className='text-xl sm:text-2xl font-semibold text-white mb-2'>{title}</h3>
-      <p className='text-sm text-gray-500 mb-6'>{note}</p>
+      <h3 className='text-xl sm:text-2xl font-semibold text-ink mb-2'>
+        {title}
+      </h3>
+      <p className='text-sm text-mute mb-6'>{note}</p>
 
       <form onSubmit={handleSubmit} className='flex flex-col gap-4'>
         <div className='grid sm:grid-cols-2 gap-4'>
           <label className='flex flex-col gap-2'>
-            <span className='text-xs uppercase tracking-widest text-[#666]'>
+            <span className='text-xs uppercase tracking-widest text-mute'>
               Имя
             </span>
             <input
@@ -112,7 +114,7 @@ export default function LeadForm({
           </label>
 
           <label className='flex flex-col gap-2'>
-            <span className='text-xs uppercase tracking-widest text-[#666]'>
+            <span className='text-xs uppercase tracking-widest text-mute'>
               Телефон или Telegram
             </span>
             <input
@@ -128,8 +130,9 @@ export default function LeadForm({
         </div>
 
         <label className='flex flex-col gap-2'>
-          <span className='text-xs uppercase tracking-widest text-[#666]'>
-            Задача <span className='normal-case tracking-normal'>— по желанию</span>
+          <span className='text-xs uppercase tracking-widest text-mute'>
+            Задача{' '}
+            <span className='normal-case tracking-normal'>— по желанию</span>
           </span>
           <textarea
             name='task'
@@ -140,18 +143,18 @@ export default function LeadForm({
           />
         </label>
 
-        <label className='flex items-start gap-3 text-xs text-[#666] leading-relaxed'>
+        <label className='flex items-start gap-3 text-xs text-mute leading-relaxed'>
           <input
             name='consent'
             type='checkbox'
             required
-            className='mt-0.5 size-4 shrink-0 accent-purple-500'
+            className='mt-0.5 size-4 shrink-0 accent-[#111]'
           />
           <span>
             Согласен с{' '}
             <Link
               href={LEGAL_ROUTES.personalDataConsent}
-              className='text-[#888] underline underline-offset-2 decoration-[#444] hover:text-white transition-colors'
+              className='text-mute underline underline-offset-2 decoration-[#bbb] hover:text-ink transition-colors'
             >
               обработкой персональных данных
             </Link>
@@ -159,7 +162,7 @@ export default function LeadForm({
         </label>
 
         {status === 'error' && (
-          <p role='alert' className='text-sm text-red-400'>
+          <p role='alert' className='text-sm text-red-600'>
             {error}
           </p>
         )}
@@ -169,18 +172,17 @@ export default function LeadForm({
           disabled={status === 'sending'}
           className='mt-1 inline-flex items-center justify-center px-8 py-4 rounded-xl font-semibold text-white text-base transition-all hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed'
           style={{
-            background: 'linear-gradient(135deg, #7d2cc8, #0070f3)',
-            boxShadow: '0 0 28px rgba(125,44,200,0.28)'
+            background: '#111'
           }}
         >
           {status === 'sending' ? 'Отправляю…' : 'Отправить заявку'}
         </button>
 
-        <p className='text-xs text-[#555] text-center'>
+        <p className='text-xs text-mute text-center'>
           Или сразу{' '}
           <a
             href={contacts.phoneHref}
-            className='text-[#888] underline underline-offset-2 decoration-[#444] hover:text-white transition-colors'
+            className='text-mute underline underline-offset-2 decoration-[#bbb] hover:text-ink transition-colors'
           >
             {contacts.phone}
           </a>{' '}
@@ -189,7 +191,7 @@ export default function LeadForm({
             href={contacts.telegram}
             target='_blank'
             rel='noopener noreferrer'
-            className='text-[#888] underline underline-offset-2 decoration-[#444] hover:text-white transition-colors'
+            className='text-mute underline underline-offset-2 decoration-[#bbb] hover:text-ink transition-colors'
           >
             Telegram
           </a>

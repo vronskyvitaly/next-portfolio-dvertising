@@ -11,7 +11,7 @@ export function LegalBackLink({
   return (
     <Link
       href={href}
-      className='inline-flex items-center gap-2 text-sm text-gray-500 hover:text-gray-300 transition-colors mb-12'
+      className='inline-flex items-center gap-2 text-sm text-mute hover:text-ink transition-colors mb-12'
     >
       <svg width='16' height='16' viewBox='0 0 16 16' fill='none'>
         <path

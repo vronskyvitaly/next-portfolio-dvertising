@@ -15,17 +15,17 @@ import {
 } from '@/common/data/pages/blog/trendy-avtomatizacii-biznesa-2026'
 
 const tableCard = {
-  border: '1px solid rgba(255,255,255,0.07)',
-  background: 'rgba(255,255,255,0.025)'
+  border: '1px solid #e5e5e5',
+  background: '#f5f5f5'
 }
 
 const ctaStyle = {
-  background: 'linear-gradient(135deg, #be123c, #9f1239)'
+  background: '#111'
 }
 
 const calloutStyle = {
-  background: 'rgba(251,113,133,0.08)',
-  border: '1px solid rgba(251,113,133,0.25)'
+  background: '#f5f5f5',
+  border: '1px solid #e5e5e5'
 }
 
 function TelegramButton({ label }: { label: string }) {
@@ -34,7 +34,7 @@ function TelegramButton({ label }: { label: string }) {
       href='https://t.me/vitalyvronsky'
       target='_blank'
       rel='noopener noreferrer'
-      className='shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white transition-all hover:scale-105 whitespace-nowrap'
+      className='shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white transition-all whitespace-nowrap'
       style={ctaStyle}
     >
       {label}
@@ -50,20 +50,16 @@ function PriceList({
   rows: { name: string; price: string }[]
 }) {
   return (
-    <div className='p-5 rounded-2xl' style={tableCard}>
-      <p className='text-xs uppercase tracking-wide text-gray-400 mb-3'>
-        {title}
-      </p>
+    <div className='p-5' style={tableCard}>
+      <p className='text-xs uppercase tracking-wide text-mute mb-3'>{title}</p>
       <ul className='space-y-3'>
         {rows.map(row => (
           <li
             key={row.name}
             className='flex items-baseline justify-between gap-4 text-sm'
           >
-            <span className='text-gray-300'>{row.name}</span>
-            <span className='shrink-0 font-semibold text-rose-200'>
-              {row.price}
-            </span>
+            <span className='text-[#333]'>{row.name}</span>
+            <span className='shrink-0 font-semibold text-ink'>{row.price}</span>
           </li>
         ))}
       </ul>
@@ -84,71 +80,42 @@ export function TrendyAvtomatizaciiBiznesa2026Page() {
         type='application/ld+json'
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <main className='min-h-screen bg-[#0a0a0a] text-white'>
-        <div
-          aria-hidden='true'
-          className='fixed inset-0 pointer-events-none'
-          style={{
-            backgroundImage:
-              'radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px)',
-            backgroundSize: '32px 32px'
-          }}
-        />
-        <div
-          aria-hidden='true'
-          className='fixed top-0 right-0 w-162.5 h-125 rounded-full pointer-events-none'
-          style={{
-            background:
-              'radial-gradient(circle, rgba(251,113,133,0.09) 0%, rgba(159,18,57,0.06) 50%, transparent 70%)',
-            filter: 'blur(80px)'
-          }}
-        />
-
-        <div className='relative z-10 max-w-3xl mx-auto px-6 py-16 sm:py-24'>
+      <main>
+        <div className='max-w-3xl mx-auto px-4 sm:px-6 py-12 sm:py-16'>
           <BlogBreadcrumbs path={URL_PATH} />
 
           <header className='mb-12'>
             <div className='flex flex-wrap gap-2 mb-6'>
               <span
                 className='text-xs px-3 py-1 rounded-full'
-                style={{
-                  border: '1px solid rgba(251,113,133,0.35)',
-                  background: 'rgba(251,113,133,0.1)',
-                  color: '#fda4af'
-                }}
+                style={{ background: '#f5f5f5', color: '#111' }}
               >
                 Автоматизация
               </span>
-              <span className='text-xs px-3 py-1 rounded-full border border-white/10 text-gray-400'>
+              <span className='text-xs px-3 py-1 rounded-full border border-line text-mute'>
                 {publishedFormatted}
               </span>
-              <span className='text-xs px-3 py-1 rounded-full border border-white/10 text-gray-400'>
+              <span className='text-xs px-3 py-1 rounded-full border border-line text-mute'>
                 7 мин чтения
               </span>
             </div>
 
-            <h1 className='text-3xl sm:text-4xl md:text-5xl font-bold leading-tight tracking-tight mb-6'>
+            <h1 className='display text-[clamp(2.5rem,6vw,4.75rem)] leading-[1.02]! mb-8'>
               Тренды автоматизации бизнеса 2026:{' '}
-              <span
-                className='bg-clip-text text-transparent'
-                style={{
-                  backgroundImage:
-                    'linear-gradient(90deg, #fecdd3, #fb7185, #e11d48)'
-                }}
-              >
+              <span className='text-outline'>
                 что работает, а что пока рано
               </span>
             </h1>
 
-            <p className='text-lg text-gray-400 leading-relaxed'>
+            <p className='text-lg text-mute leading-relaxed'>
               Шесть направлений простыми словами: какую задачу решает каждое,
               кому подходит и что малому бизнесу пока не нужно.
             </p>
           </header>
 
           <figure
-            className='mb-14 overflow-hidden rounded-2xl'
-            style={{ border: '1px solid rgba(255,255,255,0.07)' }}
+            className='mb-14 overflow-hidden'
+            style={{ border: '1px solid #e5e5e5' }}
           >
             <Image
               src={coverImage}
@@ -160,7 +127,7 @@ export function TrendyAvtomatizaciiBiznesa2026Page() {
             />
           </figure>
 
-          <article className='space-y-14 text-gray-300 leading-relaxed'>
+          <article className='space-y-14 text-[#333] leading-relaxed'>
             <section>
               <p className='mb-4'>
                 В обзорах на 2026 год перечислены десятки технологий. Малому
@@ -176,47 +143,43 @@ export function TrendyAvtomatizaciiBiznesa2026Page() {
             </section>
 
             <section>
-              <h2 className='text-2xl font-bold text-white mb-6'>
+              <h2 className='text-2xl font-medium text-ink mb-6'>
                 Шесть трендов автоматизации и кому они подходят
               </h2>
               <div className='space-y-5'>
                 {trends.map(item => (
-                  <div
-                    key={item.title}
-                    className='p-5 rounded-2xl'
-                    style={tableCard}
-                  >
-                    <h3 className='text-lg font-semibold text-white mb-3'>
+                  <div key={item.title} className='p-5' style={tableCard}>
+                    <h3 className='text-lg font-semibold text-ink mb-3'>
                       {item.title}
                     </h3>
                     <div className='space-y-2 text-sm leading-relaxed'>
-                      <p className='text-gray-300'>
-                        <span className='font-semibold text-white'>
+                      <p className='text-[#333]'>
+                        <span className='font-semibold text-ink'>
                           Что это.{' '}
                         </span>
                         {item.what}
                       </p>
-                      <p className='text-gray-300'>
-                        <span className='font-semibold text-white'>
+                      <p className='text-[#333]'>
+                        <span className='font-semibold text-ink'>
                           Какую задачу решает.{' '}
                         </span>
                         {item.task}
                       </p>
-                      <p className='text-gray-300'>
-                        <span className='font-semibold text-white'>
+                      <p className='text-[#333]'>
+                        <span className='font-semibold text-ink'>
                           Кому подходит.{' '}
                         </span>
                         {item.fit}
                       </p>
-                      <p className='text-gray-300'>
-                        <span className='font-semibold text-rose-200'>
+                      <p className='text-[#333]'>
+                        <span className='font-semibold text-ink'>
                           Кому пока рано.{' '}
                         </span>
                         {item.notYet}
                       </p>
                       {item.price ? (
-                        <p className='text-gray-400'>
-                          <span className='font-semibold text-gray-300'>
+                        <p className='text-mute'>
+                          <span className='font-semibold text-[#333]'>
                             Цена.{' '}
                           </span>
                           {item.price}
@@ -229,7 +192,7 @@ export function TrendyAvtomatizaciiBiznesa2026Page() {
             </section>
 
             <section>
-              <h2 className='text-2xl font-bold text-white mb-4'>
+              <h2 className='text-2xl font-medium text-ink mb-4'>
                 Что малому бизнесу можно пропустить
               </h2>
               <p className='mb-6'>
@@ -238,45 +201,39 @@ export function TrendyAvtomatizaciiBiznesa2026Page() {
               </p>
               <ul className='space-y-4'>
                 {skipList.map(item => (
-                  <li
-                    key={item.title}
-                    className='p-4 rounded-xl'
-                    style={tableCard}
-                  >
-                    <p className='font-semibold text-white mb-1'>
-                      {item.title}
-                    </p>
-                    <p className='text-sm text-gray-400'>{item.desc}</p>
+                  <li key={item.title} className='p-4' style={tableCard}>
+                    <p className='font-semibold text-ink mb-1'>{item.title}</p>
+                    <p className='text-sm text-mute'>{item.desc}</p>
                   </li>
                 ))}
               </ul>
             </section>
 
             <section>
-              <h2 className='text-2xl font-bold text-white mb-6'>
+              <h2 className='text-2xl font-medium text-ink mb-6'>
                 С чего начать малому бизнесу
               </h2>
               <ol className='space-y-4'>
                 {steps.map((item, i) => (
                   <li
                     key={item.title}
-                    className='flex gap-4 p-4 rounded-xl'
+                    className='flex gap-4 p-4'
                     style={tableCard}
                   >
                     <span
                       className='shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold'
                       style={{
-                        background: 'rgba(251,113,133,0.18)',
-                        color: '#fecdd3'
+                        background: '#f5f5f5',
+                        color: '#111'
                       }}
                     >
                       {i + 1}
                     </span>
                     <div>
-                      <p className='font-semibold text-white mb-1'>
+                      <p className='font-semibold text-ink mb-1'>
                         {item.title}
                       </p>
-                      <p className='text-sm text-gray-400'>
+                      <p className='text-sm text-mute'>
                         {i === 4 ? (
                           <>
                             Если замер улучшился, переходите к следующему
@@ -302,17 +259,15 @@ export function TrendyAvtomatizaciiBiznesa2026Page() {
 
             <section>
               <div
-                className='p-6 rounded-2xl'
+                className='p-6'
                 style={{
-                  background:
-                    'linear-gradient(135deg, rgba(251,113,133,0.14), rgba(159,18,57,0.1))',
-                  border: '1px solid rgba(251,113,133,0.35)'
+                  background: '#f5f5f5'
                 }}
               >
-                <p className='text-xs uppercase tracking-wide text-rose-300 mb-2'>
+                <p className='text-xs uppercase tracking-wide text-ink mb-2'>
                   Цены и консультация
                 </p>
-                <h2 className='text-2xl font-bold text-white mb-3'>
+                <h2 className='text-2xl font-medium text-ink mb-3'>
                   Сколько стоит автоматизация
                 </h2>
                 <p className='mb-5'>
@@ -327,7 +282,7 @@ export function TrendyAvtomatizaciiBiznesa2026Page() {
                   />
                   <PriceList title='Сайты' rows={siteRows} />
                 </div>
-                <p className='mb-5 text-sm text-gray-400'>
+                <p className='mb-5 text-sm text-mute'>
                   Точную цену называю после разбора задачи и фиксирую в
                   договоре. Подробности по сайтам на странице{' '}
                   <Link href={ROUTES.services} className={linkCls}>
@@ -344,18 +299,14 @@ export function TrendyAvtomatizaciiBiznesa2026Page() {
             </section>
 
             <section>
-              <h2 className='text-2xl font-bold text-white mb-6'>
+              <h2 className='text-2xl font-medium text-ink mb-6'>
                 Частые вопросы
               </h2>
               <div className='space-y-4'>
                 {faq.map(item => (
-                  <div
-                    key={item.q}
-                    className='p-5 rounded-2xl'
-                    style={tableCard}
-                  >
-                    <h3 className='font-semibold text-white mb-2'>{item.q}</h3>
-                    <p className='text-sm text-gray-400 leading-relaxed'>
+                  <div key={item.q} className='p-5' style={tableCard}>
+                    <h3 className='font-semibold text-ink mb-2'>{item.q}</h3>
+                    <p className='text-sm text-mute leading-relaxed'>
                       {item.a}
                     </p>
                   </div>
@@ -365,16 +316,15 @@ export function TrendyAvtomatizaciiBiznesa2026Page() {
 
             <section>
               <div
-                className='flex flex-col sm:flex-row items-start sm:items-center gap-4 p-5 rounded-2xl'
+                className='flex flex-col sm:flex-row items-start sm:items-center gap-4 p-5'
                 style={calloutStyle}
               >
                 <div className='flex-1'>
-                  <p className='font-semibold text-white mb-1'>
+                  <p className='font-semibold text-ink mb-1'>
                     Возьму рутину на себя
                   </p>
-                  <p className='text-sm text-gray-400'>
-                    Просто напишите в Telegram. Первая консультация
-                    бесплатная.
+                  <p className='text-sm text-mute'>
+                    Просто напишите в Telegram. Первая консультация бесплатная.
                   </p>
                 </div>
                 <TelegramButton label='Написать в Telegram →' />
@@ -382,10 +332,10 @@ export function TrendyAvtomatizaciiBiznesa2026Page() {
             </section>
           </article>
 
-          <div className='mt-12 pt-8 border-t border-white/10 flex flex-wrap gap-6'>
+          <div className='mt-12 pt-8 border-t border-line flex flex-wrap gap-6'>
             <Link
               href={ROUTES.home}
-              className='inline-flex items-center gap-2 text-sm text-gray-400 hover:text-gray-200 transition-colors'
+              className='inline-flex items-center gap-2 text-sm text-mute hover:text-ink transition-colors'
             >
               <svg width='16' height='16' viewBox='0 0 16 16' fill='none'>
                 <path
@@ -400,7 +350,7 @@ export function TrendyAvtomatizaciiBiznesa2026Page() {
             </Link>
             <Link
               href={BLOG_ROUTES.vnedrenieIiVBiznes}
-              className='inline-flex items-center gap-2 text-sm text-gray-400 hover:text-gray-200 transition-colors'
+              className='inline-flex items-center gap-2 text-sm text-mute hover:text-ink transition-colors'
             >
               Читать: внедрение ИИ в бизнес
               <svg width='16' height='16' viewBox='0 0 16 16' fill='none'>

@@ -5,33 +5,28 @@ import { ROUTES } from '@/config/routes'
 
 export default function Faq() {
   return (
-    <section id='faq' className='py-14 sm:py-24 px-6 bg-[#0d0d0d]'>
-      <div className='max-w-3xl mx-auto'>
-        <div className='text-center mb-12'>
-          <h2 className='text-3xl sm:text-4xl font-bold text-white mb-4'>
-            Частые вопросы
-          </h2>
-          <p className='text-gray-400 text-lg'>
-            Отвечаю на то, что спрашивают чаще всего
-          </p>
-        </div>
-
-        <FaqList items={homeFaq} />
-
-        <div className='text-center mt-10'>
-          <Link
-            href={ROUTES.services}
-            className='inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium transition-all hover:scale-105'
-            style={{
-              border: '1px solid rgba(255,255,255,0.12)',
-              background: 'rgba(255,255,255,0.04)',
-              color: 'rgba(255,255,255,0.75)'
-            }}
-          >
-            Все цены и сроки по типам сайтов →
-          </Link>
-        </div>
+    <section
+      id='faq'
+      className='scroll-mt-20 px-4 sm:px-[3vw] pt-14 sm:pt-24 text-ink grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] gap-x-12 gap-y-8'
+    >
+      <div>
+        <h2 className='display text-[clamp(2.75rem,7vw,6.5rem)]'>
+          Частые
+          <br />
+          <span className='text-outline'>вопросы</span>
+        </h2>
+        <p className='mt-5 text-mute text-base sm:text-lg max-w-sm'>
+          Отвечаю на то, что спрашивают чаще всего
+        </p>
+        <Link
+          href={ROUTES.services}
+          className='mt-6 inline-flex items-center h-12 px-6 rounded-full border-[1.5px] border-ink font-medium transition-colors hover:bg-ink hover:text-white'
+        >
+          Все цены и сроки
+        </Link>
       </div>
+
+      <FaqList items={homeFaq} />
     </section>
   )
 }

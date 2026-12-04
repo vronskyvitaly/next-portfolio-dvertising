@@ -30,22 +30,20 @@ export function CookieBanner() {
       <div
         className='max-w-2xl mx-auto rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4'
         style={{
-          background: 'rgba(15,15,15,0.95)',
-          border: '1px solid rgba(255,255,255,0.1)',
-          backdropFilter: 'blur(16px)',
-          boxShadow: '0 -4px 32px rgba(0,0,0,0.5)'
+          background: '#111',
+          border: '1px solid rgba(255,255,255,0.15)'
         }}
       >
         <div className='flex-1'>
           <p id='cookie-banner-title' className='text-sm font-semibold text-white mb-1'>
             Мы используем cookie
           </p>
-          <p className='text-xs text-gray-400 leading-relaxed'>
+          <p className='text-xs text-[#bdbdbd] leading-relaxed'>
             Технические cookie необходимы для работы сайта. Аналитические устанавливаются только
             с вашего согласия. Подробнее —{' '}
             <Link
               href={LEGAL_ROUTES.cookiePolicy}
-              className='text-purple-400 hover:text-purple-300 underline underline-offset-2'
+              className='text-white underline underline-offset-2 hover:no-underline'
             >
               Политика использования cookie
             </Link>
@@ -56,16 +54,14 @@ export function CookieBanner() {
           <button
             type='button'
             onClick={() => writeConsent('denied')}
-            className='px-4 py-2 rounded-xl text-xs font-medium text-gray-400 hover:text-white transition-colors'
-            style={{ border: '1px solid rgba(255,255,255,0.1)' }}
+            className='px-5 py-2.5 rounded-full text-xs font-medium text-white border border-white/40 hover:border-white transition-colors'
           >
             Отклонить
           </button>
           <button
             type='button'
             onClick={() => writeConsent('granted')}
-            className='px-4 py-2 rounded-xl text-xs font-semibold text-white transition-all hover:scale-105'
-            style={{ background: 'linear-gradient(135deg, #7d2cc8, #0070f3)' }}
+            className='px-5 py-2.5 rounded-full text-xs font-semibold bg-white text-[#111] hover:bg-[#d9d9d9] transition-colors'
           >
             Принять
           </button>

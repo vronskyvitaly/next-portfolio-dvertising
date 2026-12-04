@@ -15,27 +15,26 @@ import {
   faq
 } from '@/common/data/pages/blog/indeksaciya-sajta'
 
-const linkCls =
-  'text-lime-300 hover:text-lime-200 underline underline-offset-2'
+const linkCls = 'text-ink hover:text-mute underline underline-offset-2'
 
 const tableCard = {
-  border: '1px solid rgba(255,255,255,0.07)',
-  background: 'rgba(255,255,255,0.025)'
+  border: '1px solid #e5e5e5',
+  background: '#f5f5f5'
 }
 
 const ctaStyle = {
-  background: 'linear-gradient(135deg, #4d7c0f, #3f6212)'
+  background: '#111'
 }
 
 const calloutStyle = {
-  background: 'rgba(163,230,53,0.08)',
-  border: '1px solid rgba(163,230,53,0.25)'
+  background: '#f5f5f5',
+  border: '1px solid #e5e5e5'
 }
 
 function Callout({ children }: { children: ReactNode }) {
   return (
-    <div className='mt-6 p-5 rounded-2xl' style={calloutStyle}>
-      <p className='text-lime-100 font-medium leading-relaxed'>{children}</p>
+    <div className='mt-6 p-5' style={calloutStyle}>
+      <p className='text-ink font-medium leading-relaxed'>{children}</p>
     </div>
   )
 }
@@ -53,28 +52,20 @@ function Src({ href, children }: { href: string; children: ReactNode }) {
   )
 }
 
-function NumberedList({
-  items
-}: {
-  items: { title: string; desc: string }[]
-}) {
+function NumberedList({ items }: { items: { title: string; desc: string }[] }) {
   return (
     <ol className='space-y-4'>
       {items.map((item, i) => (
-        <li
-          key={item.title}
-          className='flex gap-4 p-4 rounded-xl'
-          style={tableCard}
-        >
+        <li key={item.title} className='flex gap-4 p-4' style={tableCard}>
           <span
             className='shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold'
-            style={{ background: 'rgba(163,230,53,0.18)', color: '#d9f99d' }}
+            style={{ background: '#f5f5f5', color: '#111' }}
           >
             {i + 1}
           </span>
           <div>
-            <p className='font-semibold text-white mb-1'>{item.title}</p>
-            <p className='text-sm text-gray-400'>{item.desc}</p>
+            <p className='font-semibold text-ink mb-1'>{item.title}</p>
+            <p className='text-sm text-mute'>{item.desc}</p>
           </div>
         </li>
       ))}
@@ -95,71 +86,40 @@ export function IndeksaciyaSajtaPage() {
         type='application/ld+json'
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <main className='min-h-screen bg-[#0a0a0a] text-white'>
-        <div
-          aria-hidden='true'
-          className='fixed inset-0 pointer-events-none'
-          style={{
-            backgroundImage:
-              'radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px)',
-            backgroundSize: '32px 32px'
-          }}
-        />
-        <div
-          aria-hidden='true'
-          className='fixed top-0 right-0 w-162.5 h-125 rounded-full pointer-events-none'
-          style={{
-            background:
-              'radial-gradient(circle, rgba(163,230,53,0.09) 0%, rgba(77,124,15,0.06) 50%, transparent 70%)',
-            filter: 'blur(80px)'
-          }}
-        />
-
-        <div className='relative z-10 max-w-3xl mx-auto px-6 py-16 sm:py-24'>
+      <main>
+        <div className='max-w-3xl mx-auto px-4 sm:px-6 py-12 sm:py-16'>
           <BlogBreadcrumbs path={URL_PATH} />
 
           <header className='mb-12'>
             <div className='flex flex-wrap gap-2 mb-6'>
               <span
                 className='text-xs px-3 py-1 rounded-full'
-                style={{
-                  border: '1px solid rgba(163,230,53,0.35)',
-                  background: 'rgba(163,230,53,0.1)',
-                  color: '#bef264'
-                }}
+                style={{ background: '#f5f5f5', color: '#111' }}
               >
                 SEO и поиск
               </span>
-              <span className='text-xs px-3 py-1 rounded-full border border-white/10 text-gray-400'>
+              <span className='text-xs px-3 py-1 rounded-full border border-line text-mute'>
                 {publishedFormatted}
               </span>
-              <span className='text-xs px-3 py-1 rounded-full border border-white/10 text-gray-400'>
+              <span className='text-xs px-3 py-1 rounded-full border border-line text-mute'>
                 6 мин чтения
               </span>
             </div>
 
-            <h1 className='text-3xl sm:text-4xl md:text-5xl font-bold leading-tight tracking-tight mb-6'>
+            <h1 className='display text-[clamp(2.5rem,6vw,4.75rem)] leading-[1.02]! mb-8'>
               Индексация сайта: как проверить и{' '}
-              <span
-                className='bg-clip-text text-transparent'
-                style={{
-                  backgroundImage:
-                    'linear-gradient(90deg, #d9f99d, #a3e635, #4ade80)'
-                }}
-              >
-                ускорить в Яндексе и Google
-              </span>
+              <span className='text-outline'>ускорить в Яндексе и Google</span>
             </h1>
 
-            <p className='text-lg text-gray-400 leading-relaxed'>
+            <p className='text-lg text-mute leading-relaxed'>
               Почему новая страница может не находиться в поиске, как за пять
               минут узнать причину и что сделать в Вебмастере и Search Console.
             </p>
           </header>
 
           <figure
-            className='mb-14 overflow-hidden rounded-2xl'
-            style={{ border: '1px solid rgba(255,255,255,0.07)' }}
+            className='mb-14 overflow-hidden'
+            style={{ border: '1px solid #e5e5e5' }}
           >
             <Image
               src={coverImage}
@@ -171,9 +131,9 @@ export function IndeksaciyaSajtaPage() {
             />
           </figure>
 
-          <article className='space-y-14 text-gray-300 leading-relaxed'>
+          <article className='space-y-14 text-[#333] leading-relaxed'>
             <section>
-              <h2 className='text-2xl font-bold text-white mb-4'>
+              <h2 className='text-2xl font-medium text-ink mb-4'>
                 Что такое индексация и чем грозит её отсутствие
               </h2>
               <p className='mb-4'>
@@ -196,7 +156,10 @@ export function IndeksaciyaSajtaPage() {
               <p>
                 Если вам нужно понять, каких страниц не хватает по сравнению с
                 конкурентами, начните со статьи про{' '}
-                <Link href={BLOG_ROUTES.analizSajtovKonkurentov} className={linkCls}>
+                <Link
+                  href={BLOG_ROUTES.analizSajtovKonkurentov}
+                  className={linkCls}
+                >
                   анализ сайтов конкурентов
                 </Link>
                 . А как найти тех, кто забирает ваши запросы, разобрано в
@@ -212,7 +175,7 @@ export function IndeksaciyaSajtaPage() {
             </section>
 
             <section>
-              <h2 className='text-2xl font-bold text-white mb-4'>
+              <h2 className='text-2xl font-medium text-ink mb-4'>
                 Как проверить индексацию за пять минут
               </h2>
               <p className='mb-6'>
@@ -224,7 +187,7 @@ export function IndeksaciyaSajtaPage() {
             </section>
 
             <section>
-              <h2 className='text-2xl font-bold text-white mb-4'>
+              <h2 className='text-2xl font-medium text-ink mb-4'>
                 Почему страницы не попадают в индекс
               </h2>
               <p className='mb-6'>
@@ -233,24 +196,18 @@ export function IndeksaciyaSajtaPage() {
               </p>
               <div className='grid gap-4 sm:grid-cols-2'>
                 {causes.map(item => (
-                  <div
-                    key={item.title}
-                    className='p-5 rounded-2xl'
-                    style={tableCard}
-                  >
-                    <p className='font-semibold text-white mb-3'>
-                      {item.title}
-                    </p>
-                    <p className='text-xs uppercase tracking-wide text-gray-400 mb-1'>
+                  <div key={item.title} className='p-5' style={tableCard}>
+                    <p className='font-semibold text-ink mb-3'>{item.title}</p>
+                    <p className='text-xs uppercase tracking-wide text-mute mb-1'>
                       Как понять
                     </p>
-                    <p className='text-sm text-gray-300 mb-3 leading-relaxed'>
+                    <p className='text-sm text-[#333] mb-3 leading-relaxed'>
                       {item.sign}
                     </p>
-                    <p className='text-xs uppercase tracking-wide text-gray-400 mb-1'>
+                    <p className='text-xs uppercase tracking-wide text-mute mb-1'>
                       Что делать
                     </p>
-                    <p className='text-sm text-gray-400 leading-relaxed'>
+                    <p className='text-sm text-mute leading-relaxed'>
                       {item.fix}
                     </p>
                   </div>
@@ -259,16 +216,16 @@ export function IndeksaciyaSajtaPage() {
               <Callout>
                 Robots.txt закрывает вход роботу, но не убирает адрес из поиска:
                 если на страницу ссылаются другие сайты, она может остаться в
-                выдаче. Чтобы скрыть страницу, ставят noindex. Страницу с noindex
-                нельзя одновременно закрывать в robots.txt, иначе робот не
-                прочитает пометку (
+                выдаче. Чтобы скрыть страницу, ставят noindex. Страницу с
+                noindex нельзя одновременно закрывать в robots.txt, иначе робот
+                не прочитает пометку (
                 <Src href={SRC.googleRobots}>документация Google</Src>,{' '}
                 <Src href={SRC.googleNoindex}>про noindex</Src>).
               </Callout>
             </section>
 
             <section>
-              <h2 className='text-2xl font-bold text-white mb-4'>
+              <h2 className='text-2xl font-medium text-ink mb-4'>
                 Как ускорить индексацию
               </h2>
               <p className='mb-6'>
@@ -276,12 +233,10 @@ export function IndeksaciyaSajtaPage() {
                 Берёт он её в индекс или нет, решает он сам.
               </p>
 
-              <h3 className='text-lg font-semibold text-white mb-3'>
-                В Яндексе
-              </h3>
+              <h3 className='text-lg font-semibold text-ink mb-3'>В Яндексе</h3>
               <NumberedList items={yandexSteps} />
 
-              <h3 className='text-lg font-semibold text-white mt-8 mb-3'>
+              <h3 className='text-lg font-semibold text-ink mt-8 mb-3'>
                 В Google
               </h3>
               <NumberedList items={googleSteps} />
@@ -302,7 +257,7 @@ export function IndeksaciyaSajtaPage() {
             </section>
 
             <section>
-              <h2 className='text-2xl font-bold text-white mb-4'>
+              <h2 className='text-2xl font-medium text-ink mb-4'>
                 Сколько это занимает
               </h2>
               <p className='mb-4'>
@@ -322,7 +277,7 @@ export function IndeksaciyaSajtaPage() {
             </section>
 
             <section>
-              <h2 className='text-2xl font-bold text-white mb-4'>
+              <h2 className='text-2xl font-medium text-ink mb-4'>
                 Чек-лист для новой страницы
               </h2>
               <NumberedList items={checklist} />
@@ -338,14 +293,14 @@ export function IndeksaciyaSajtaPage() {
 
             <section>
               <div
-                className='flex flex-col sm:flex-row items-start sm:items-center gap-4 p-5 rounded-2xl'
+                className='flex flex-col sm:flex-row items-start sm:items-center gap-4 p-5'
                 style={calloutStyle}
               >
                 <div className='flex-1'>
-                  <p className='font-semibold text-white mb-1'>
+                  <p className='font-semibold text-ink mb-1'>
                     Возьму рутину на себя
                   </p>
-                  <p className='text-sm text-gray-400'>
+                  <p className='text-sm text-mute'>
                     Просто напишите в Telegram.
                   </p>
                 </div>
@@ -353,7 +308,7 @@ export function IndeksaciyaSajtaPage() {
                   href='https://t.me/vitalyvronsky'
                   target='_blank'
                   rel='noopener noreferrer'
-                  className='shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white transition-all hover:scale-105 whitespace-nowrap'
+                  className='shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white transition-all whitespace-nowrap'
                   style={ctaStyle}
                 >
                   Написать в Telegram →
@@ -362,24 +317,20 @@ export function IndeksaciyaSajtaPage() {
             </section>
 
             <section>
-              <h2 className='text-2xl font-bold text-white mb-6'>
+              <h2 className='text-2xl font-medium text-ink mb-6'>
                 Частые вопросы
               </h2>
               <div className='space-y-4'>
                 {faq.map(item => (
-                  <div
-                    key={item.q}
-                    className='p-5 rounded-2xl'
-                    style={tableCard}
-                  >
-                    <h3 className='font-semibold text-white mb-2'>{item.q}</h3>
-                    <p className='text-sm text-gray-400 leading-relaxed'>
+                  <div key={item.q} className='p-5' style={tableCard}>
+                    <h3 className='font-semibold text-ink mb-2'>{item.q}</h3>
+                    <p className='text-sm text-mute leading-relaxed'>
                       {item.a}
                     </p>
                   </div>
                 ))}
               </div>
-              <p className='mt-6 text-sm text-gray-400'>
+              <p className='mt-6 text-sm text-mute'>
                 Подробности о картах сайта:{' '}
                 <Src href={SRC.googleSitemap}>Google</Src>. Об IndexNow:{' '}
                 <Src href={SRC.indexNow}>indexnow.org</Src> и{' '}
@@ -388,10 +339,10 @@ export function IndeksaciyaSajtaPage() {
             </section>
           </article>
 
-          <div className='mt-12 pt-8 border-t border-white/10 flex flex-wrap gap-6'>
+          <div className='mt-12 pt-8 border-t border-line flex flex-wrap gap-6'>
             <Link
               href={ROUTES.home}
-              className='inline-flex items-center gap-2 text-sm text-gray-400 hover:text-gray-200 transition-colors'
+              className='inline-flex items-center gap-2 text-sm text-mute hover:text-ink transition-colors'
             >
               <svg width='16' height='16' viewBox='0 0 16 16' fill='none'>
                 <path
@@ -406,7 +357,7 @@ export function IndeksaciyaSajtaPage() {
             </Link>
             <Link
               href={BLOG_ROUTES.analizSajtovKonkurentov}
-              className='inline-flex items-center gap-2 text-sm text-gray-400 hover:text-gray-200 transition-colors'
+              className='inline-flex items-center gap-2 text-sm text-mute hover:text-ink transition-colors'
             >
               Читать: анализ сайтов конкурентов
               <svg width='16' height='16' viewBox='0 0 16 16' fill='none'>

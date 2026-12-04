@@ -10,10 +10,10 @@ export const metadata: Metadata = {
     icon: [
       { url: '/favicon.svg', type: 'image/svg+xml' },
       { url: '/favicon.ico', sizes: 'any' },
-      { url: '/favicon.png', sizes: '120x120', type: 'image/png' }
+      { url: '/favicon.png', sizes: '192x192', type: 'image/png' }
     ],
     shortcut: '/favicon.ico',
-    apple: '/favicon.png'
+    apple: '/apple-touch-icon.png'
   }
 }
 
@@ -22,5 +22,5 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#0a0a0a'
+  themeColor: '#ffffff'
 }

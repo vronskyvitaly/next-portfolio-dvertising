@@ -79,7 +79,7 @@ export const jsonLd = {
   ]
 }
 
-export const linkCls = 'text-sky-300 hover:text-sky-200 underline underline-offset-2'
+export const linkCls = 'text-ink hover:text-mute underline underline-offset-2'
 
 export interface Plan {
   name: string

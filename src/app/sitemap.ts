@@ -17,6 +17,7 @@ import { ROUTES, blogPath, legalPath, servicePath } from '@/config/routes'
  */
 const SECTION_UPDATED = new Date('2026-07-29')
 const NICHES_UPDATED = new Date('2026-10-19')
+const PRICES_UPDATED = new Date('2026-12-04')
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const services = getServices()
@@ -34,6 +35,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: `${SITE_URL}${ROUTES.services}`,
       lastModified: SECTION_UPDATED,
+      changeFrequency: 'monthly',
+      priority: 0.9
+    },
+    {
+      url: `${SITE_URL}${ROUTES.prices}`,
+      lastModified: PRICES_UPDATED,
       changeFrequency: 'monthly',
       priority: 0.9
     },

@@ -14,6 +14,7 @@ import { SITE_URL } from '@/config/contacts'
 export const ROUTES = {
   home: '/',
   services: '/sozdanie-saytov',
+  prices: '/ceny',
   blog: '/blog',
   brief: '/brief',
   legal: '/legal'

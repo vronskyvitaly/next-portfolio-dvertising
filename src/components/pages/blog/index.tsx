@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import Breadcrumbs from '@/components/ui/Breadcrumbs'
-import Footer from '@/components/layout/Footer'
 import JsonLd from '@/components/seo/JsonLd'
 import { formatPostDate } from '@/config/posts'
 import { ROUTES, blogPath } from '@/config/routes'
@@ -10,117 +9,77 @@ export function BlogIndexPage() {
   return (
     <>
       <JsonLd data={jsonLd} />
-      <main className='min-h-screen bg-[#0a0a0a] text-white'>
-        <div
-          aria-hidden='true'
-          className='fixed inset-0 pointer-events-none'
-          style={{
-            backgroundImage:
-              'radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px)',
-            backgroundSize: '32px 32px'
-          }}
-        />
-        <div
-          aria-hidden='true'
-          className='fixed top-0 right-0 w-162.5 h-125 rounded-full pointer-events-none'
-          style={{
-            background:
-              'radial-gradient(circle, rgba(125,44,200,0.08) 0%, rgba(0,112,243,0.05) 50%, transparent 70%)',
-            filter: 'blur(80px)'
-          }}
-        />
-
-        <div className='relative z-10 max-w-5xl mx-auto px-6 py-12 sm:py-16'>
+      <main>
+        <div className='px-4 sm:px-[3vw] py-12 sm:py-16'>
           <Breadcrumbs items={CRUMBS} />
 
           <header className='mb-12'>
-            <h1 className='text-3xl sm:text-5xl font-bold leading-tight tracking-tight mb-5'>
+            <h1 className='display text-[clamp(3.25rem,10vw,10.5rem)] leading-[1.02]! mb-6'>
               Блог
             </h1>
-            <p className='text-base sm:text-lg text-gray-400 max-w-2xl leading-relaxed'>
+            <p className='text-base sm:text-lg text-mute max-w-2xl leading-relaxed'>
               Пишу о разработке сайтов, автоматизации и интеграциях: цены,
               сроки, технологии и ошибки, которые вижу в реальных проектах.
               Всего {posts.length} материалов.
             </p>
           </header>
 
-          <div className='grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-16'>
-            {posts.map(post => (
+          <div className='grid sm:grid-cols-2 lg:grid-cols-3 gap-3 gap-y-10 mb-20'>
+            {posts.map((post, i) => (
               <Link
                 key={post.slug}
                 href={blogPath(post.slug)}
-                className='group flex flex-col h-full p-6 rounded-2xl border border-white/8 bg-white/3 hover:border-purple-500/30 hover:bg-white/5 transition-all'
+                className='group flex flex-col'
               >
-                <span
-                  className='self-start text-xs px-3 py-1 rounded-full mb-4'
-                  style={{
-                    border: `1px solid ${post.tagColor}`,
-                    background: post.tagBg,
-                    color: post.tagText
-                  }}
+                {/* Обложка-плакат: тег статьи крупными буквами */}
+                <div
+                  className={`@container aspect-16/10 flex items-end overflow-hidden ${
+                    i % 2 === 0 ? 'bg-ink text-white' : 'bg-soft text-ink'
+                  }`}
                 >
-                  {post.tag}
-                </span>
-
-                <h2 className='text-lg font-semibold text-white mb-3 group-hover:text-purple-300 transition-colors leading-snug'>
+                  <span
+                    className='display fit-word block p-[6cqi] origin-bottom-left transition-transform duration-700 group-hover:scale-[1.04]'
+                    style={
+                      { '--l': Math.max(post.tag.length, 6) } as React.CSSProperties
+                    }
+                  >
+                    {post.tag}
+                  </span>
+                </div>
+                <h2 className='mt-3.5 text-[17px] font-medium leading-snug group-hover:underline underline-offset-4'>
                   {post.title}
                 </h2>
-                <p className='flex-1 text-sm text-gray-400 leading-relaxed mb-4'>
+                <p className='mt-1.5 text-[15px] text-mute leading-relaxed line-clamp-2'>
                   {post.excerpt}
                 </p>
-
-                <div className='mt-auto flex flex-col gap-2'>
-                  <span className='inline-flex items-center gap-1 text-sm text-purple-400 group-hover:gap-2 transition-all'>
-                    Читать
-                    <svg width='14' height='14' viewBox='0 0 14 14' fill='none'>
-                      <path
-                        d='M3 7h8M8 4l3 3-3 3'
-                        stroke='currentColor'
-                        strokeWidth='1.5'
-                        strokeLinecap='round'
-                        strokeLinejoin='round'
-                      />
-                    </svg>
-                  </span>
-                  <time
-                    dateTime={post.published}
-                    className='text-xs text-gray-600'
-                  >
-                    {formatPostDate(post.published)}
-                  </time>
-                </div>
+                <time dateTime={post.published} className='mt-2 text-sm text-mute'>
+                  {formatPostDate(post.published)}
+                </time>
               </Link>
             ))}
           </div>
 
           {/* Переход на коммерческий раздел */}
-          <div
-            className='rounded-2xl p-6 sm:p-8'
-            style={{
-              background:
-                'linear-gradient(145deg, rgba(125,44,200,0.12) 0%, rgba(0,112,243,0.08) 100%)',
-              border: '1px solid rgba(125,44,200,0.25)'
-            }}
-          >
-            <h2 className='text-xl sm:text-2xl font-semibold text-white mb-3'>
-              Разработка сайтов под ключ
+          <div className='bg-ink text-white p-[clamp(24px,4vw,56px)]'>
+            <h2 className='display text-[clamp(2.5rem,7vw,6.5rem)] leading-[0.92]! mb-6'>
+              Разработка сайтов
+              <br />
+              <span className='text-outline [--stroke:#fff]'>под ключ</span>
             </h2>
-            <p className='text-sm sm:text-base text-gray-400 leading-relaxed mb-6 max-w-2xl'>
+            <p className='text-base sm:text-lg text-[#bdbdbd] leading-relaxed mb-8 max-w-2xl'>
               Цены, сроки и состав работ по типам сайтов — на отдельной
               странице. Лендинг от 20 000 ₽, корпоративный сайт от 90 000 ₽,
               интернет-магазин от 150 000 ₽.
             </p>
             <Link
               href={ROUTES.services}
-              className='inline-flex items-center justify-center px-6 py-3 rounded-xl text-sm font-semibold text-white transition-opacity hover:opacity-90'
-              style={{ background: 'linear-gradient(135deg, #7d2cc8, #0070f3)' }}
+              className='inline-flex items-center h-12 px-6 rounded-full bg-white text-ink font-medium transition-colors hover:bg-[#d9d9d9]'
             >
-              Смотреть цены и сроки →
+              Смотреть цены и сроки
             </Link>
           </div>
         </div>
 
-        <Footer />
       </main>
     </>
   )

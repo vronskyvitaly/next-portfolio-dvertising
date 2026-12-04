@@ -7,74 +7,44 @@ export default function Blog() {
   const posts = getPosts().slice(0, HOME_POSTS_LIMIT)
 
   return (
-    <section id='blog' className='py-14 sm:py-24 px-6'>
-      <div className='max-w-5xl mx-auto'>
-        <div className='text-center mb-12'>
-          <h2 className='text-3xl sm:text-4xl font-bold text-white mb-4'>
-            Полезный материал
-          </h2>
-          <p className='text-gray-400 text-lg max-w-xl mx-auto'>
-            Пишу про автоматизацию, ботов и разработку — коротко и по делу
-          </p>
-        </div>
+    <section id='blog' className='px-4 sm:px-[3vw] pt-14 sm:pt-24 text-ink'>
+      <div className='flex items-end justify-between gap-4 mb-5'>
+        <h2 className='text-2xl font-medium'>Из блога</h2>
+        <Link
+          href={ROUTES.blog}
+          className='inline-flex items-center h-12 px-5 rounded-full border-[1.5px] border-ink text-sm font-medium whitespace-nowrap transition-colors hover:bg-ink hover:text-white'
+        >
+          Все статьи
+        </Link>
+      </div>
 
-        <div className='grid sm:grid-cols-3 gap-6'>
-          {posts.map(post => (
-            <Link
-              key={post.slug}
-              href={blogPath(post.slug)}
-              className='group flex flex-col h-full p-6 rounded-2xl border border-white/8 bg-white/3 hover:border-purple-500/30 hover:bg-white/5 transition-all'
+      <div className='grid sm:grid-cols-3 gap-3 gap-y-8'>
+        {posts.map((post, i) => (
+          <Link key={post.slug} href={blogPath(post.slug)} className='group flex flex-col'>
+            {/* Обложка-плакат: тег статьи крупными буквами */}
+            <div
+              className={`@container aspect-16/10 flex items-end overflow-hidden ${
+                i % 2 === 0 ? 'bg-ink text-white' : 'bg-soft text-ink'
+              }`}
             >
-              <h3 className='text-lg font-semibold text-white mb-3 group-hover:text-purple-300 transition-colors leading-snug'>
-                {post.title}
-              </h3>
-              <p className='flex-1 text-sm text-gray-400 leading-relaxed mb-4'>
-                {post.excerpt}
-              </p>
-
-              <div className='mt-auto flex flex-col gap-2'>
-                <span className='inline-flex items-center gap-1 text-sm text-purple-400 group-hover:gap-2 transition-all'>
-                  Читать
-                  <svg width='14' height='14' viewBox='0 0 14 14' fill='none'>
-                    <path
-                      d='M3 7h8M8 4l3 3-3 3'
-                      stroke='currentColor'
-                      strokeWidth='1.5'
-                      strokeLinecap='round'
-                      strokeLinejoin='round'
-                    />
-                  </svg>
-                </span>
-                <div className='flex items-center gap-2'>
-                  <time
-                    dateTime={post.published}
-                    className='text-xs text-gray-400'
-                  >
-                    {formatPostDate(post.published)}
-                  </time>
-                  <span className='text-xs text-gray-700'>·</span>
-                  <span className='text-xs' style={{ color: post.tagText }}>
-                    {post.tag}
-                  </span>
-                </div>
-              </div>
-            </Link>
-          ))}
-        </div>
-
-        <div className='text-center mt-10'>
-          <Link
-            href={ROUTES.blog}
-            className='inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium transition-all hover:scale-105'
-            style={{
-              border: '1px solid rgba(255,255,255,0.12)',
-              background: 'rgba(255,255,255,0.04)',
-              color: 'rgba(255,255,255,0.75)'
-            }}
-          >
-            Все статьи в блоге →
+              <span
+                className='display fit-word block p-[6cqi] origin-bottom-left transition-transform duration-700 group-hover:scale-[1.04]'
+                style={{ '--l': Math.max(post.tag.length, 6) } as React.CSSProperties}
+              >
+                {post.tag}
+              </span>
+            </div>
+            <h3 className='mt-3.5 text-[17px] font-medium leading-snug group-hover:underline underline-offset-4'>
+              {post.title}
+            </h3>
+            <p className='mt-1.5 text-[15px] text-mute leading-relaxed line-clamp-2'>
+              {post.excerpt}
+            </p>
+            <time dateTime={post.published} className='mt-2 text-sm text-mute'>
+              {formatPostDate(post.published)}
+            </time>
           </Link>
-        </div>
+        ))}
       </div>
     </section>
   )

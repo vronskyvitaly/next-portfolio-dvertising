@@ -1,159 +1,82 @@
 import Link from 'next/link'
+import Shelf from '@/components/ui/Shelf'
+import { ROUTES } from '@/config/routes'
 import { services } from '@/common/data/sections/home/services'
 
 export default function Services() {
+  const total = String(services.length).padStart(2, '0')
+
   return (
-    <section id='services' className='py-14 sm:py-24 px-6 bg-[#0d0d0d]'>
-      <div className='max-w-6xl mx-auto'>
-        <div className='text-center mb-16'>
-          <h2 className='text-3xl sm:text-4xl font-bold text-white mb-4'>
-            Услуги
-          </h2>
-          <p className='text-gray-400 text-lg max-w-xl mx-auto'>
-            Три направления — одна цель: ваш бизнес работает быстрее
-          </p>
-        </div>
-
-        <div className='grid md:grid-cols-3 gap-5 mb-10'>
-          {services.map(service => (
-            <div
-              key={service.title}
-              className='relative rounded-2xl overflow-hidden flex flex-col transition-transform duration-300 hover:-translate-y-1'
-              style={{
-                background: `linear-gradient(160deg, ${service.glow} 0%, rgba(255,255,255,0.02) 60%, transparent 100%)`,
-                border: `1px solid ${service.border}`,
-                boxShadow: `0 0 40px ${service.glow}`
-              }}
-            >
-              {/* Линия сверху */}
-              <div
-                className='absolute top-0 left-0 right-0 h-px'
-                style={{ background: service.topLine }}
-              />
-
-              <div className='p-8 flex flex-col flex-1'>
-                {/* Шапка карточки */}
-                <div className='flex items-start justify-between mb-6'>
-                  {/* Иконка */}
-                  <div
-                    className='w-14 h-14 rounded-2xl flex items-center justify-center text-3xl'
-                    style={{
-                      background: `linear-gradient(135deg, ${service.glow} 0%, rgba(255,255,255,0.04) 100%)`,
-                      border: `1px solid ${service.border}`,
-                      boxShadow: `0 0 20px ${service.glow}`
-                    }}
-                  >
-                    {service.icon}
-                  </div>
-
-                  {/* Номер */}
-                  <span
-                    className='text-4xl font-bold font-mono leading-none'
-                    style={{ color: `${service.accent}22` }}
-                  >
-                    {service.num}
-                  </span>
-                </div>
-
-                {/* Заголовок */}
-                <h3 className='text-xl font-bold text-white mb-3 leading-snug'>
-                  {service.title}
-                </h3>
-
-                {/* Описание */}
-                <p className='text-gray-400 text-sm leading-relaxed mb-6'>
-                  {service.description}
-                </p>
-
-                {/* Разделитель */}
-                <div
-                  className='h-px mb-5'
-                  style={{
-                    background: `linear-gradient(90deg, ${service.border}, transparent)`
-                  }}
-                />
-
-                {/* Буллеты */}
-                <ul className='space-y-2.5 mt-auto'>
-                  {service.bullets.map(bullet => (
-                    <li
-                      key={bullet}
-                      className='flex items-center gap-3 text-sm text-gray-300'
-                    >
-                      <span
-                        className='shrink-0 w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold'
-                        style={{
-                          background: `${service.accent}22`,
-                          color: service.accent,
-                          border: `1px solid ${service.accent}44`
-                        }}
-                      >
-                        ✓
-                      </span>
-                      {bullet}
-                    </li>
-                  ))}
-                </ul>
-
-                {service.href && (
-                  <Link
-                    href={service.href}
-                    className='mt-6 inline-flex items-center gap-2 text-sm font-medium transition-all hover:gap-3'
-                    style={{ color: service.accent }}
-                  >
-                    {service.hrefLabel}
-                    <svg width='14' height='14' viewBox='0 0 14 14' fill='none'>
-                      <path
-                        d='M3 7h8M8 4l3 3-3 3'
-                        stroke='currentColor'
-                        strokeWidth='1.5'
-                        strokeLinecap='round'
-                        strokeLinejoin='round'
-                      />
-                    </svg>
-                  </Link>
-                )}
-              </div>
-            </div>
-          ))}
-        </div>
-        {/* Портфолио */}
-        <a
-          href='https://vronskyvitaly.ru'
-          target='_blank'
-          rel='noopener noreferrer'
-          className='flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-6 rounded-2xl transition-all hover:border-purple-500/30 hover:bg-white/5 group'
-          style={{
-            border: '1px solid rgba(255,255,255,0.07)',
-            background: 'rgba(255,255,255,0.025)'
-          }}
-        >
-          <div>
-            <p className='text-xs uppercase tracking-[0.2em] text-gray-400 mb-1 font-mono'>Портфолио</p>
-            <p className='text-white font-semibold mb-1'>
-              Посмотрите мои работы и технологии на&nbsp;
-              <span
-                className='bg-clip-text text-transparent'
-                style={{ backgroundImage: 'linear-gradient(90deg, #c084fc, #60a5fa)' }}
-              >
-                vronskyvitaly.ru
-              </span>
-            </p>
-            <p className='text-sm text-gray-400'>
-              Реальные проекты — сайты, боты, автоматизация и ИИ-решения
-            </p>
-          </div>
-          <span
-            className='shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium text-white transition-all group-hover:scale-105 whitespace-nowrap'
-            style={{ background: 'linear-gradient(135deg, #7d2cc8, #0070f3)' }}
+    <section id='services' className='scroll-mt-20 px-4 sm:px-[3vw] pt-14 sm:pt-24 text-ink'>
+      <Shelf
+        title='Услуги'
+        action={
+          <Link
+            href={ROUTES.prices}
+            className='inline-flex items-center h-12 px-5 rounded-full border-[1.5px] border-ink text-sm font-medium whitespace-nowrap transition-colors hover:bg-ink hover:text-white'
           >
-            Открыть портфолио
-            <svg width='14' height='14' viewBox='0 0 14 14' fill='none'>
-              <path d='M2 12L12 2M12 2H5M12 2v7' stroke='currentColor' strokeWidth='1.5' strokeLinecap='round' strokeLinejoin='round'/>
-            </svg>
-          </span>
-        </a>
-      </div>
+            Цены и сроки
+          </Link>
+        }
+      >
+        {services.map((service, i) => {
+          const dark = i % 2 === 0
+          const card = (
+            <>
+              <div
+                className={`@container relative aspect-square overflow-hidden transition-[background-color,color,box-shadow] duration-500 ${
+                  dark
+                    ? 'bg-ink text-white group-hover:bg-white group-hover:text-ink group-hover:shadow-[inset_0_0_0_2px_#111]'
+                    : 'bg-soft text-ink group-hover:bg-ink group-hover:text-white'
+                }`}
+              >
+                <div className='absolute inset-0 flex flex-col justify-between p-[6cqi]'>
+                  <div className='flex items-center justify-between text-sm'>
+                    <span className='opacity-60 tabular-nums'>
+                      {String(i + 1).padStart(2, '0')} / {total}
+                    </span>
+                    <span
+                      aria-hidden='true'
+                      className='w-11 h-11 rounded-full border-[1.5px] border-current grid place-items-center transition-transform duration-500 group-hover:-rotate-45'
+                    >
+                      <svg width='16' height='16' viewBox='0 0 16 16' fill='none'>
+                        <path d='M3 8h10M9 4l4 4-4 4' stroke='currentColor' strokeWidth='1.6' />
+                      </svg>
+                    </span>
+                  </div>
+                  <div>
+                    <span
+                      className='display fit-word block'
+                      style={{ '--l': Math.max(service.word.length, 4) } as React.CSSProperties}
+                    >
+                      {service.word}
+                    </span>
+                    <span className='block mt-4 text-[15px] opacity-70 max-w-[28ch]'>
+                      {service.description}
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div className='flex items-baseline justify-between gap-3 mt-3.5'>
+                <h3 className='text-base font-medium'>{service.title}</h3>
+                <span className='text-[15px] text-mute whitespace-nowrap group-hover:text-ink transition-colors'>
+                  {service.href ? 'Подробнее' : 'Обсудить'}
+                </span>
+              </div>
+            </>
+          )
+          const cls = 'group snap-start shrink-0 basis-[78vw] sm:basis-[clamp(280px,29vw,460px)]'
+          return service.href ? (
+            <Link key={service.title} href={service.href} className={cls}>
+              {card}
+            </Link>
+          ) : (
+            <a key={service.title} href='#contact' className={cls}>
+              {card}
+            </a>
+          )
+        })}
+      </Shelf>
     </section>
   )
 }

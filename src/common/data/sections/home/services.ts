@@ -1,57 +1,68 @@
-import { ROUTES } from '@/config/routes'
+import { BLOG_ROUTES, ROUTES, SERVICE_ROUTES } from '@/config/routes'
 
-export const services = [
+export interface HomeService {
+  /** Короткое слово для карточки-плаката, до 8 букв */
+  word: string
+  /** Полное название услуги под карточкой */
+  title: string
+  description: string
+  /** Страница услуги или статья; без ссылки карточка ведёт к контактам */
+  href?: string
+}
+
+/** Все направления: карточки в «Услугах» и бегущая строка на первом экране */
+export const services: HomeService[] = [
   {
-    num: '01',
-    icon: '⚡',
+    word: 'Сайты',
+    title: 'Создание сайтов',
+    description: 'Лендинги и корпоративные сайты, которые приводят заявки',
+    href: ROUTES.services
+  },
+  {
+    word: 'Магазины',
+    title: 'Интернет-магазины',
+    description: 'Каталог, корзина, онлайн-оплата и доставка',
+    href: SERVICE_ROUTES.shop
+  },
+  {
+    word: 'Веб',
+    title: 'Веб-приложения',
+    description: 'Личные кабинеты, сервисы и внутренние системы',
+    href: SERVICE_ROUTES.webApp
+  },
+  {
+    word: 'Mobile',
+    title: 'Мобильные приложения',
+    description: 'Приложения для iOS и Android'
+  },
+  {
+    word: 'Боты',
+    title: 'Telegram-боты',
+    description: 'Запись, заказы и ответы клиентам без менеджера',
+    href: BLOG_ROUTES.telegramBotyDlyaBiznesa
+  },
+  {
+    word: 'AI',
+    title: 'AI-ассистенты',
+    description: 'Нейросеть отвечает по вашим документам и базе знаний',
+    href: BLOG_ROUTES.vnedrenieIiVBiznes
+  },
+  {
+    word: 'CRM',
+    title: 'Интеграция CRM',
+    description: 'Битрикс24 и amoCRM: заявки с сайта сразу попадают в работу',
+    href: BLOG_ROUTES.bitrix24IClaudeAvtomatizaciyaCrm
+  },
+  {
+    word: 'Обучение',
+    title: 'Обучение Битрикс24 и amoCRM',
+    description: 'Учу сотрудников работать в CRM',
+    href: BLOG_ROUTES.obuchenieRaboteVBitrix24IAmocrm
+  },
+  {
+    word: 'Авто',
     title: 'Автоматизация бизнеса',
-    description:
-      'Освобождаю сотрудников от рутины: документооборот, отчёты, уведомления, интеграции между системами. Экономия — от нескольких часов в день.',
-    bullets: [
-      'Автоматизация документооборота',
-      'Интеграция CRM, 1С, ERP',
-      'Боты и авторассылки',
-      'Автоматические отчёты'
-    ],
-    accent: '#7d2cc8',
-    glow: 'rgba(125,44,200,0.15)',
-    border: 'rgba(125,44,200,0.3)',
-    topLine: 'linear-gradient(90deg, transparent, #7d2cc8, transparent)'
-  },
-  {
-    num: '02',
-    icon: '🌐',
-    title: 'Сайты и веб-приложения',
-    description:
-      'Разрабатываю под ключ: лендинги, корпоративные сайты, интернет-магазины, сложные веб-приложения. Быстро, современно, с учётом SEO.',
-    bullets: [
-      'Лендинги и корпоративные сайты',
-      'Интернет-магазины',
-      'Личные кабинеты и CRM',
-      'API и backend-системы'
-    ],
-    accent: '#0070f3',
-    glow: 'rgba(0,112,243,0.12)',
-    border: 'rgba(0,112,243,0.3)',
-    topLine: 'linear-gradient(90deg, transparent, #0070f3, transparent)',
-    href: ROUTES.services,
-    hrefLabel: 'Цены и сроки по типам сайтов'
-  },
-  {
-    num: '03',
-    icon: '🤖',
-    title: 'Внедрение ИИ в организации',
-    description:
-      'Интегрирую ИИ-ассистентов в рабочие процессы: обработка заявок, анализ данных, поддержка клиентов, генерация контента.',
-    bullets: [
-      'ИИ-ассистенты для сотрудников',
-      'Чат-боты с GPT для клиентов',
-      'Автоматический анализ данных',
-      'Обработка заявок и документов'
-    ],
-    accent: '#00d4ff',
-    glow: 'rgba(0,212,255,0.1)',
-    border: 'rgba(0,212,255,0.25)',
-    topLine: 'linear-gradient(90deg, transparent, #00d4ff, transparent)'
+    description: 'Документы, отчёты, уведомления и интеграции без ручной рутины',
+    href: BLOG_ROUTES.avtomatizaciyaBiznesa
   }
 ]

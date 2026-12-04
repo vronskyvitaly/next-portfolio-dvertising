@@ -17,28 +17,8 @@ export function KakUstanovitClaudeCodePage() {
         type='application/ld+json'
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <main className='min-h-screen bg-[#0a0a0a] text-white'>
-        {/* Фон */}
-        <div
-          aria-hidden='true'
-          className='fixed inset-0 pointer-events-none'
-          style={{
-            backgroundImage:
-              'radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px)',
-            backgroundSize: '32px 32px'
-          }}
-        />
-        <div
-          aria-hidden='true'
-          className='fixed top-0 right-0 w-125 h-125 rounded-full pointer-events-none'
-          style={{
-            background:
-              'radial-gradient(circle, rgba(0,112,243,0.07) 0%, transparent 70%)',
-            filter: 'blur(60px)'
-          }}
-        />
-
-        <div className='relative z-10 max-w-3xl mx-auto px-6 py-16 sm:py-24'>
+      <main>
+        <div className='max-w-3xl mx-auto px-4 sm:px-6 py-12 sm:py-16'>
           <BlogBreadcrumbs path={URL_PATH} />
 
           {/* Шапка */}
@@ -46,57 +26,42 @@ export function KakUstanovitClaudeCodePage() {
             <div className='flex flex-wrap gap-2 mb-6'>
               <span
                 className='text-xs px-3 py-1 rounded-full'
-                style={{
-                  border: '1px solid rgba(0,112,243,0.35)',
-                  background: 'rgba(0,112,243,0.1)',
-                  color: '#60a5fa'
-                }}
+                style={{ background: '#f5f5f5', color: '#111' }}
               >
                 Инструменты
               </span>
-              <span className='text-xs px-3 py-1 rounded-full border border-white/10 text-gray-500'>
+              <span className='text-xs px-3 py-1 rounded-full border border-line text-mute'>
                 {publishedFormatted}
               </span>
-              <span className='text-xs px-3 py-1 rounded-full border border-white/10 text-gray-500'>
+              <span className='text-xs px-3 py-1 rounded-full border border-line text-mute'>
                 7 мин чтения
               </span>
             </div>
 
-            <h1 className='text-3xl sm:text-4xl md:text-5xl font-bold leading-tight tracking-tight mb-6'>
+            <h1 className='display text-[clamp(2.5rem,6vw,4.75rem)] leading-[1.02]! mb-8'>
               Как установить Claude Code{' '}
-              <span
-                className='bg-clip-text text-transparent'
-                style={{
-                  backgroundImage:
-                    'linear-gradient(90deg, #0070f3, #00d4ff, #7d2cc8)'
-                }}
-              >
-                и начать работать
-              </span>
+              <span className='text-outline'>и начать работать</span>
             </h1>
 
-            <p className='text-lg text-gray-400 leading-relaxed'>
+            <p className='text-lg text-mute leading-relaxed'>
               Простая инструкция для тех, кто слышал про Claude Code, но не
               знает с чего начать. Никакого сложного языка — только шаги и
               результат.
             </p>
           </header>
 
-          <article className='space-y-14 text-gray-300 leading-relaxed'>
+          <article className='space-y-14 text-[#333] leading-relaxed'>
             {/* Что это такое */}
             <section>
-              <h2 className='text-2xl font-bold text-white mb-4'>
+              <h2 className='text-2xl font-medium text-ink mb-4'>
                 Что такое Claude Code простыми словами
               </h2>
               <p className='mb-4'>
                 Представьте, что у вас есть очень умный помощник, которому можно
                 написать на русском:{' '}
-                <em className='text-gray-200'>
-                  «создай мне таблицу с данными»
-                </em>
-                , <em className='text-gray-200'>«найди ошибку в этом коде»</em>{' '}
-                или{' '}
-                <em className='text-gray-200'>
+                <em className='text-[#333]'>«создай мне таблицу с данными»</em>,{' '}
+                <em className='text-[#333]'>«найди ошибку в этом коде»</em> или{' '}
+                <em className='text-[#333]'>
                   «переименуй все файлы в папке по порядку»
                 </em>{' '}
                 — и он просто это сделает.
@@ -109,13 +74,12 @@ export function KakUstanovitClaudeCodePage() {
                 программы.
               </p>
               <div
-                className='p-5 rounded-2xl'
+                className='p-5'
                 style={{
-                  background: 'rgba(0,112,243,0.08)',
-                  border: '1px solid rgba(0,112,243,0.2)'
+                  background: '#f5f5f5'
                 }}
               >
-                <p className='text-blue-200 font-medium leading-relaxed'>
+                <p className='text-ink font-medium leading-relaxed'>
                   Вы просто пишете задачу на человеческом языке — Claude Code
                   сам разбирается, какие команды нужно выполнить, и делает это
                   за вас.
@@ -125,7 +89,7 @@ export function KakUstanovitClaudeCodePage() {
 
             {/* Что нужно */}
             <section>
-              <h2 className='text-2xl font-bold text-white mb-4'>
+              <h2 className='text-2xl font-medium text-ink mb-4'>
                 Что нужно перед установкой
               </h2>
               <div className='space-y-3'>
@@ -148,18 +112,15 @@ export function KakUstanovitClaudeCodePage() {
                 ].map(item => (
                   <div
                     key={item.title}
-                    className='flex gap-4 p-4 rounded-2xl'
-                    style={{
-                      border: '1px solid rgba(255,255,255,0.07)',
-                      background: 'rgba(255,255,255,0.025)'
-                    }}
+                    className='flex gap-4 p-4'
+                    style={{ background: '#f5f5f5' }}
                   >
                     <span className='text-2xl shrink-0'>{item.icon}</span>
                     <div>
-                      <p className='font-semibold text-white mb-0.5'>
+                      <p className='font-semibold text-ink mb-0.5'>
                         {item.title}
                       </p>
-                      <p className='text-sm text-gray-400'>{item.desc}</p>
+                      <p className='text-sm text-mute'>{item.desc}</p>
                     </div>
                   </div>
                 ))}
@@ -168,41 +129,41 @@ export function KakUstanovitClaudeCodePage() {
 
             {/* Установка */}
             <section>
-              <h2 className='text-2xl font-bold text-white mb-2'>
+              <h2 className='text-2xl font-medium text-ink mb-2'>
                 Установка — шаг за шагом
               </h2>
-              <p className='text-gray-400 mb-6'>
+              <p className='text-mute mb-6'>
                 Выберите свою операционную систему:
               </p>
 
               {/* Mac */}
               <div className='mb-6'>
-                <h3 className='text-lg font-semibold text-white mb-3 flex items-center gap-2'>
+                <h3 className='text-lg font-semibold text-ink mb-3 flex items-center gap-2'>
                   <span>🍎</span> Mac (рекомендуется)
                 </h3>
-                <p className='text-sm text-gray-400 mb-3'>
+                <p className='text-sm text-mute mb-3'>
                   Откройте приложение{' '}
-                  <strong className='text-gray-200'>Терминал</strong> (найдите
+                  <strong className='text-[#333]'>Терминал</strong> (найдите
                   через Spotlight — ⌘+Пробел, напишите «Терминал»). Вставьте эту
                   команду и нажмите Enter:
                 </p>
                 <div
-                  className='p-4 rounded-xl font-mono text-sm text-green-300 overflow-x-auto'
+                  className='p-4 rounded-xl font-mono text-sm text-white overflow-x-auto'
                   style={{
-                    background: 'rgba(0,0,0,0.6)',
-                    border: '1px solid rgba(255,255,255,0.08)'
+                    background: '#111',
+                    border: '1px solid #e5e5e5'
                   }}
                 >
                   curl -fsSL https://claude.ai/install.sh | bash
                 </div>
-                <p className='text-sm text-gray-500 mt-2'>
+                <p className='text-sm text-mute mt-2'>
                   Или через Homebrew, если он у вас установлен:
                 </p>
                 <div
-                  className='p-4 rounded-xl font-mono text-sm text-green-300 overflow-x-auto mt-2'
+                  className='p-4 rounded-xl font-mono text-sm text-white overflow-x-auto mt-2'
                   style={{
-                    background: 'rgba(0,0,0,0.6)',
-                    border: '1px solid rgba(255,255,255,0.08)'
+                    background: '#111',
+                    border: '1px solid #e5e5e5'
                   }}
                 >
                   brew install --cask claude-code
@@ -211,29 +172,29 @@ export function KakUstanovitClaudeCodePage() {
 
               {/* Windows */}
               <div className='mb-6'>
-                <h3 className='text-lg font-semibold text-white mb-3 flex items-center gap-2'>
+                <h3 className='text-lg font-semibold text-ink mb-3 flex items-center gap-2'>
                   <span>🪟</span> Windows (рекомендуется)
                 </h3>
-                <p className='text-sm text-gray-400 mb-3'>
-                  Откройте <strong className='text-gray-200'>PowerShell</strong>{' '}
+                <p className='text-sm text-mute mb-3'>
+                  Откройте <strong className='text-[#333]'>PowerShell</strong>{' '}
                   от имени администратора (правая кнопка на меню Пуск → «Windows
                   PowerShell (администратор)»). Вставьте и нажмите Enter:
                 </p>
                 <div
-                  className='p-4 rounded-xl font-mono text-sm text-green-300 overflow-x-auto'
+                  className='p-4 rounded-xl font-mono text-sm text-white overflow-x-auto'
                   style={{
-                    background: 'rgba(0,0,0,0.6)',
-                    border: '1px solid rgba(255,255,255,0.08)'
+                    background: '#111',
+                    border: '1px solid #e5e5e5'
                   }}
                 >
                   irm https://claude.ai/install.ps1 | iex
                 </div>
-                <p className='text-sm text-gray-500 mt-2'>Или через WinGet:</p>
+                <p className='text-sm text-mute mt-2'>Или через WinGet:</p>
                 <div
-                  className='p-4 rounded-xl font-mono text-sm text-green-300 overflow-x-auto mt-2'
+                  className='p-4 rounded-xl font-mono text-sm text-white overflow-x-auto mt-2'
                   style={{
-                    background: 'rgba(0,0,0,0.6)',
-                    border: '1px solid rgba(255,255,255,0.08)'
+                    background: '#111',
+                    border: '1px solid #e5e5e5'
                   }}
                 >
                   winget install Anthropic.ClaudeCode
@@ -242,17 +203,17 @@ export function KakUstanovitClaudeCodePage() {
 
               {/* Linux */}
               <div className='mb-6'>
-                <h3 className='text-lg font-semibold text-white mb-3 flex items-center gap-2'>
+                <h3 className='text-lg font-semibold text-ink mb-3 flex items-center gap-2'>
                   <span>🐧</span> Linux
                 </h3>
-                <p className='text-sm text-gray-400 mb-3'>
+                <p className='text-sm text-mute mb-3'>
                   Откройте терминал и выполните:
                 </p>
                 <div
-                  className='p-4 rounded-xl font-mono text-sm text-green-300 overflow-x-auto'
+                  className='p-4 rounded-xl font-mono text-sm text-white overflow-x-auto'
                   style={{
-                    background: 'rgba(0,0,0,0.6)',
-                    border: '1px solid rgba(255,255,255,0.08)'
+                    background: '#111',
+                    border: '1px solid #e5e5e5'
                   }}
                 >
                   curl -fsSL https://claude.ai/install.sh | bash
@@ -260,13 +221,12 @@ export function KakUstanovitClaudeCodePage() {
               </div>
 
               <div
-                className='p-4 rounded-xl text-sm'
+                className='p-4 text-sm'
                 style={{
-                  background: 'rgba(125,44,200,0.08)',
-                  border: '1px solid rgba(125,44,200,0.2)'
+                  background: '#f5f5f5'
                 }}
               >
-                <p className='text-purple-200'>
+                <p className='text-ink'>
                   💡 После установки закройте терминал и откройте заново — чтобы
                   изменения вступили в силу.
                 </p>
@@ -275,7 +235,7 @@ export function KakUstanovitClaudeCodePage() {
 
             {/* Первый запуск */}
             <section>
-              <h2 className='text-2xl font-bold text-white mb-4'>
+              <h2 className='text-2xl font-medium text-ink mb-4'>
                 Первый запуск
               </h2>
               <div className='space-y-5'>
@@ -289,8 +249,8 @@ export function KakUstanovitClaudeCodePage() {
                         <code
                           className='px-1.5 py-0.5 rounded text-xs font-mono'
                           style={{
-                            background: 'rgba(255,255,255,0.08)',
-                            color: '#c084fc'
+                            background: '#f5f5f5',
+                            color: '#111'
                           }}
                         >
                           cd путь/к/папке
@@ -310,8 +270,8 @@ export function KakUstanovitClaudeCodePage() {
                         <code
                           className='px-1.5 py-0.5 rounded text-xs font-mono'
                           style={{
-                            background: 'rgba(255,255,255,0.08)',
-                            color: '#c084fc'
+                            background: '#f5f5f5',
+                            color: '#111'
                           }}
                         >
                           claude
@@ -331,16 +291,16 @@ export function KakUstanovitClaudeCodePage() {
                     <div
                       className='shrink-0 w-10 h-10 rounded-xl flex items-center justify-center text-sm font-bold text-white'
                       style={{
-                        background: 'linear-gradient(135deg, #0070f3, #7d2cc8)'
+                        background: '#111'
                       }}
                     >
                       {step.n}
                     </div>
                     <div>
-                      <h3 className='font-semibold text-white mb-1'>
+                      <h3 className='font-semibold text-ink mb-1'>
                         {step.title}
                       </h3>
-                      <p className='text-sm text-gray-400 leading-relaxed'>
+                      <p className='text-sm text-mute leading-relaxed'>
                         {step.desc}
                       </p>
                     </div>
@@ -351,17 +311,16 @@ export function KakUstanovitClaudeCodePage() {
 
             {/* Inline CTA */}
             <div
-              className='flex flex-col sm:flex-row items-start sm:items-center gap-4 p-5 rounded-2xl'
+              className='flex flex-col sm:flex-row items-start sm:items-center gap-4 p-5'
               style={{
-                background: 'rgba(0,112,243,0.07)',
-                border: '1px solid rgba(0,112,243,0.2)'
+                background: '#f5f5f5'
               }}
             >
               <div className='flex-1'>
-                <p className='font-semibold text-white mb-1'>
+                <p className='font-semibold text-ink mb-1'>
                   Что-то пошло не так при установке?
                 </p>
-                <p className='text-sm text-gray-400'>
+                <p className='text-sm text-mute'>
                   Напишите мне — помогу разобраться быстро и без лишних слов.
                 </p>
               </div>
@@ -369,9 +328,9 @@ export function KakUstanovitClaudeCodePage() {
                 href='https://t.me/vitalyvronsky'
                 target='_blank'
                 rel='noopener noreferrer'
-                className='shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white transition-all hover:scale-105 whitespace-nowrap'
+                className='shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white transition-all whitespace-nowrap'
                 style={{
-                  background: 'linear-gradient(135deg, #0070f3, #7d2cc8)'
+                  background: '#111'
                 }}
               >
                 Написать →
@@ -380,14 +339,14 @@ export function KakUstanovitClaudeCodePage() {
 
             {/* Примеры */}
             <section>
-              <h2 className='text-2xl font-bold text-white mb-4'>
+              <h2 className='text-2xl font-medium text-ink mb-4'>
                 Что можно попросить — примеры
               </h2>
               <p className='mb-6'>
                 Просто пишите задачу в свободной форме — от правки файлов до{' '}
                 <Link
                   href={BLOG_ROUTES.bitrix24IClaudeAvtomatizaciyaCrm}
-                  className='text-blue-300 hover:text-blue-200 underline underline-offset-2'
+                  className='text-ink hover:text-mute underline underline-offset-2'
                 >
                   интеграции Claude с CRM Bitrix24
                 </Link>
@@ -419,16 +378,13 @@ export function KakUstanovitClaudeCodePage() {
                 ].map(ex => (
                   <div
                     key={ex.ask}
-                    className='p-4 rounded-xl'
-                    style={{
-                      border: '1px solid rgba(255,255,255,0.07)',
-                      background: 'rgba(255,255,255,0.025)'
-                    }}
+                    className='p-4'
+                    style={{ background: '#f5f5f5' }}
                   >
-                    <p className='text-sm font-mono text-purple-300 mb-1'>
+                    <p className='text-sm font-mono text-ink mb-1'>
                       &gt; {ex.ask}
                     </p>
-                    <p className='text-xs text-gray-500'>→ {ex.result}</p>
+                    <p className='text-xs text-mute'>→ {ex.result}</p>
                   </div>
                 ))}
               </div>
@@ -436,21 +392,18 @@ export function KakUstanovitClaudeCodePage() {
 
             {/* FAQ */}
             <section>
-              <h2 className='text-2xl font-bold text-white mb-6'>
+              <h2 className='text-2xl font-medium text-ink mb-6'>
                 Частые вопросы
               </h2>
               <div className='space-y-4'>
                 {faq.map(item => (
                   <div
                     key={item.q}
-                    className='p-5 rounded-2xl'
-                    style={{
-                      border: '1px solid rgba(255,255,255,0.07)',
-                      background: 'rgba(255,255,255,0.025)'
-                    }}
+                    className='p-5'
+                    style={{ background: '#f5f5f5' }}
                   >
-                    <h3 className='font-semibold text-white mb-2'>{item.q}</h3>
-                    <p className='text-sm text-gray-400 leading-relaxed'>
+                    <h3 className='font-semibold text-ink mb-2'>{item.q}</h3>
+                    <p className='text-sm text-mute leading-relaxed'>
                       {item.a}
                     </p>
                   </div>
@@ -461,17 +414,15 @@ export function KakUstanovitClaudeCodePage() {
 
           {/* CTA */}
           <div
-            className='mt-16 p-8 sm:p-10 rounded-3xl text-center'
+            className='mt-16 p-8 sm:p-10 text-center'
             style={{
-              background:
-                'linear-gradient(135deg, rgba(0,112,243,0.12), rgba(125,44,200,0.12))',
-              border: '1px solid rgba(0,112,243,0.25)'
+              background: '#f5f5f5'
             }}
           >
-            <h2 className='text-2xl font-bold text-white mb-3'>
+            <h2 className='text-2xl font-medium text-ink mb-3'>
               Нужна помощь с настройкой или автоматизацией?
             </h2>
-            <p className='text-gray-400 mb-8 max-w-md mx-auto'>
+            <p className='text-mute mb-8 max-w-md mx-auto'>
               Помогу настроить Claude Code под ваши задачи или автоматизировать
               бизнес-процессы с нуля.
             </p>
@@ -479,10 +430,9 @@ export function KakUstanovitClaudeCodePage() {
               href='https://t.me/vitalyvronsky'
               target='_blank'
               rel='noopener noreferrer'
-              className='inline-flex items-center gap-2 px-8 py-4 rounded-full font-semibold text-white transition-all hover:scale-105'
+              className='inline-flex items-center gap-2 px-8 py-4 rounded-full font-semibold text-white transition-all'
               style={{
-                background: 'linear-gradient(135deg, #0070f3, #7d2cc8)',
-                boxShadow: '0 0 32px rgba(0,112,243,0.4)'
+                background: '#111'
               }}
             >
               Написать в Telegram →
@@ -490,10 +440,10 @@ export function KakUstanovitClaudeCodePage() {
           </div>
 
           {/* Нижняя навигация */}
-          <div className='mt-12 pt-8 border-t border-white/8 flex flex-wrap gap-6'>
+          <div className='mt-12 pt-8 border-t border-line flex flex-wrap gap-6'>
             <Link
               href={ROUTES.home}
-              className='inline-flex items-center gap-2 text-sm text-gray-500 hover:text-gray-300 transition-colors'
+              className='inline-flex items-center gap-2 text-sm text-mute hover:text-ink transition-colors'
             >
               <svg width='16' height='16' viewBox='0 0 16 16' fill='none'>
                 <path
@@ -508,7 +458,7 @@ export function KakUstanovitClaudeCodePage() {
             </Link>
             <Link
               href={BLOG_ROUTES.avtomatizaciyaBiznesa}
-              className='inline-flex items-center gap-2 text-sm text-gray-500 hover:text-gray-300 transition-colors'
+              className='inline-flex items-center gap-2 text-sm text-mute hover:text-ink transition-colors'
             >
               Читать: автоматизация бизнеса
               <svg width='16' height='16' viewBox='0 0 16 16' fill='none'>

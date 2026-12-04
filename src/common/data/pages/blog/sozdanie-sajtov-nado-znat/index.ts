@@ -91,9 +91,9 @@ export const professionalKnowledge = [
   {
     area: 'Производительность',
     icon: '⚡',
-    color: 'rgba(0,112,243,0.08)',
-    borderColor: 'rgba(0,112,243,0.2)',
-    textColor: '#60a5fa',
+    color: '#f5f5f5',
+    borderColor: '#e5e5e5',
+    textColor: '#111',
     details: [
       'Core Web Vitals (LCP, INP, CLS) — метрики, по которым Google ранжирует страницы',
       'Ленивая загрузка изображений и компонентов — пользователь видит контент сразу',
@@ -104,9 +104,9 @@ export const professionalKnowledge = [
   {
     area: 'SEO и видимость',
     icon: '🔍',
-    color: 'rgba(125,44,200,0.08)',
-    borderColor: 'rgba(125,44,200,0.2)',
-    textColor: '#c084fc',
+    color: '#f5f5f5',
+    borderColor: '#e5e5e5',
+    textColor: '#111',
     details: [
       'Семантическая разметка HTML — поисковик понимает структуру и контекст страницы',
       'JSON-LD и структурированные данные — звёздочки в выдаче, рейтинги, FAQ-блоки',
@@ -117,9 +117,9 @@ export const professionalKnowledge = [
   {
     area: 'Пользовательский опыт',
     icon: '🎯',
-    color: 'rgba(0,212,255,0.06)',
-    borderColor: 'rgba(0,212,255,0.15)',
-    textColor: '#67e8f9',
+    color: '#f5f5f5',
+    borderColor: '#e5e5e5',
+    textColor: '#111',
     details: [
       'Иерархия информации — пользователь за 3 секунды понимает, что вы предлагаете',
       'Мобильная адаптация не как «уменьшить экран», а как отдельный сценарий использования',
@@ -130,9 +130,9 @@ export const professionalKnowledge = [
   {
     area: 'Безопасность',
     icon: '🔒',
-    color: 'rgba(255,100,100,0.06)',
-    borderColor: 'rgba(255,100,100,0.15)',
-    textColor: '#fca5a5',
+    color: '#f5f5f5',
+    borderColor: '#e5e5e5',
+    textColor: '#111',
     details: [
       'HTTPS и правильные заголовки безопасности (HSTS, CSP, X-Frame-Options)',
       'Защита форм от спама и инъекций — без этого база данных открыта для атак',

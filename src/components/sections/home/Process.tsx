@@ -2,56 +2,27 @@ import { steps } from '@/common/data/sections/home/process'
 
 export default function Process() {
   return (
-    <section id='process' className='py-14 sm:py-24 px-6'>
-      <div className='max-w-5xl mx-auto'>
-        <div className='text-center mb-16'>
-          <h2 className='text-3xl sm:text-4xl font-bold text-white mb-4'>
-            Как я работаю
-          </h2>
-          <p className='text-gray-400 text-lg max-w-xl mx-auto'>
-            Простой процесс без лишней бюрократии
-          </p>
-        </div>
-
-        <div className='grid sm:grid-cols-2 gap-6'>
-          {steps.map((step, index) => (
-            <div
-              key={step.number}
-              className='relative p-8 rounded-2xl border border-white/8 bg-white/3 overflow-hidden'
-            >
-              {/* Декоративная цифра выводится через ::before — это не текст,
-                  и проверка контраста его не учитывает */}
-              <div
-                aria-hidden='true'
-                data-number={step.number}
-                className='absolute top-4 right-6 text-7xl font-bold select-none before:content-[attr(data-number)]'
-                style={{ color: 'rgba(255,255,255,0.04)' }}
-              />
-              <div
-                className={`inline-flex items-center justify-center w-10 h-10 rounded-xl text-sm font-bold mb-5 ${index === 3 ? 'text-gray-950' : 'text-white'}`}
-                style={{
-                  background:
-                    index === 0
-                      ? '#7d2cc8'
-                      : index === 1
-                        ? '#0070f3'
-                        : index === 2
-                          ? '#0058c4'
-                          : '#00d4ff'
-                }}
-              >
-                {step.number}
-              </div>
-              <h3 className='text-lg font-semibold text-white mb-3'>
-                {step.title}
-              </h3>
-              <p className='text-sm text-gray-400 leading-relaxed'>
-                {step.description}
-              </p>
-            </div>
-          ))}
-        </div>
+    <section id='process' className='px-4 sm:px-[3vw] pt-14 sm:pt-24 text-ink'>
+      <div className='flex flex-wrap items-end justify-between gap-x-10 gap-y-3 mb-8 sm:mb-12'>
+        <h2 className='display text-[clamp(2.75rem,7vw,6.5rem)]'>Как я работаю</h2>
+        <p className='max-w-md text-mute text-base sm:text-lg'>
+          Простой процесс без лишней бюрократии
+        </p>
       </div>
+
+      <ol className='grid sm:grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10'>
+        {steps.map(step => (
+          <li key={step.number} className='group border-t-2 border-ink pt-4'>
+            <span className='display block text-[clamp(3.5rem,6vw,5.5rem)] text-outline transition-[-webkit-text-fill-color] duration-500 group-hover:[-webkit-text-fill-color:#111]'>
+              {step.number}
+            </span>
+            <h3 className='mt-4 text-lg font-semibold'>{step.title}</h3>
+            <p className='mt-2 text-[15px] text-mute leading-relaxed'>
+              {step.description}
+            </p>
+          </li>
+        ))}
+      </ol>
     </section>
   )
 }

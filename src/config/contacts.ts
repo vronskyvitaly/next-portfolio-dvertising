@@ -17,6 +17,8 @@ export const contacts = {
   emailHref: 'mailto:vronskyvitaly@mail.ru',
   telegram: 'https://t.me/vitalyvronsky',
   telegramHandle: '@vitalyvronsky',
+  instagram: 'https://instagram.com/vitalyvronsky',
+  instagramHandle: '@vitalyvronsky',
   portfolio: 'https://vronskyvitaly.ru'
 } as const
 

@@ -17,26 +17,26 @@ import {
 } from '@/common/data/pages/blog/perenos-sayta-na-vydelennyy-server'
 
 const linkCls =
-  'text-orange-300 hover:text-orange-200 underline underline-offset-2'
+  'text-ink hover:text-mute underline underline-offset-2'
 
 const tableCard = {
-  border: '1px solid rgba(255,255,255,0.07)',
-  background: 'rgba(255,255,255,0.025)'
+  border: '1px solid #e5e5e5',
+  background: '#f5f5f5'
 }
 
 const ctaStyle = {
-  background: 'linear-gradient(135deg, #c2410c, #9a3412)'
+  background: '#111'
 }
 
 const calloutStyle = {
-  background: 'rgba(251,146,60,0.08)',
-  border: '1px solid rgba(251,146,60,0.25)'
+  background: '#f5f5f5',
+  border: '1px solid #e5e5e5'
 }
 
 function Callout({ children }: { children: ReactNode }) {
   return (
-    <div className='mt-6 p-5 rounded-2xl' style={calloutStyle}>
-      <p className='text-orange-100 font-medium leading-relaxed'>{children}</p>
+    <div className='mt-6 p-5' style={calloutStyle}>
+      <p className='text-ink font-medium leading-relaxed'>{children}</p>
     </div>
   )
 }
@@ -54,28 +54,20 @@ function Src({ href, children }: { href: string; children: ReactNode }) {
   )
 }
 
-function NumberedList({
-  items
-}: {
-  items: { title: string; desc: string }[]
-}) {
+function NumberedList({ items }: { items: { title: string; desc: string }[] }) {
   return (
     <ol className='space-y-4'>
       {items.map((item, i) => (
-        <li
-          key={item.title}
-          className='flex gap-4 p-4 rounded-xl'
-          style={tableCard}
-        >
+        <li key={item.title} className='flex gap-4 p-4' style={tableCard}>
           <span
             className='shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold'
-            style={{ background: 'rgba(251,146,60,0.18)', color: '#fdba74' }}
+            style={{ background: '#f5f5f5', color: '#111' }}
           >
             {i + 1}
           </span>
           <div>
-            <p className='font-semibold text-white mb-1'>{item.title}</p>
-            <p className='text-sm text-gray-400'>{item.desc}</p>
+            <p className='font-semibold text-ink mb-1'>{item.title}</p>
+            <p className='text-sm text-mute'>{item.desc}</p>
           </div>
         </li>
       ))}
@@ -96,72 +88,41 @@ export function PerenosSaytaNaVydelennyyServerPage() {
         type='application/ld+json'
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <main className='min-h-screen bg-[#0a0a0a] text-white'>
-        <div
-          aria-hidden='true'
-          className='fixed inset-0 pointer-events-none'
-          style={{
-            backgroundImage:
-              'radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px)',
-            backgroundSize: '32px 32px'
-          }}
-        />
-        <div
-          aria-hidden='true'
-          className='fixed top-0 right-0 w-162.5 h-125 rounded-full pointer-events-none'
-          style={{
-            background:
-              'radial-gradient(circle, rgba(251,146,60,0.09) 0%, rgba(194,65,12,0.06) 50%, transparent 70%)',
-            filter: 'blur(80px)'
-          }}
-        />
-
-        <div className='relative z-10 max-w-3xl mx-auto px-6 py-16 sm:py-24'>
+      <main>
+        <div className='max-w-3xl mx-auto px-4 sm:px-6 py-12 sm:py-16'>
           <BlogBreadcrumbs path={URL_PATH} />
 
           <header className='mb-12'>
             <div className='flex flex-wrap gap-2 mb-6'>
               <span
                 className='text-xs px-3 py-1 rounded-full'
-                style={{
-                  border: '1px solid rgba(251,146,60,0.35)',
-                  background: 'rgba(251,146,60,0.1)',
-                  color: '#fdba74'
-                }}
+                style={{ background: '#f5f5f5', color: '#111' }}
               >
                 Хостинг и серверы
               </span>
-              <span className='text-xs px-3 py-1 rounded-full border border-white/10 text-gray-400'>
+              <span className='text-xs px-3 py-1 rounded-full border border-line text-mute'>
                 {publishedFormatted}
               </span>
-              <span className='text-xs px-3 py-1 rounded-full border border-white/10 text-gray-400'>
+              <span className='text-xs px-3 py-1 rounded-full border border-line text-mute'>
                 5 мин чтения
               </span>
             </div>
 
-            <h1 className='text-3xl sm:text-4xl md:text-5xl font-bold leading-tight tracking-tight mb-6'>
+            <h1 className='display text-[clamp(2.5rem,6vw,4.75rem)] leading-[1.02]! mb-8'>
               Как защитить сайт, если хостинг взломают:{' '}
-              <span
-                className='bg-clip-text text-transparent'
-                style={{
-                  backgroundImage:
-                    'linear-gradient(90deg, #fdba74, #fb923c, #f87171)'
-                }}
-              >
-                перенос на выделенный сервер
-              </span>
+              <span className='text-outline'>перенос на выделенный сервер</span>
             </h1>
 
-            <p className='text-lg text-gray-400 leading-relaxed'>
-              Что случилось с хостингами в последние недели, что сделать
-              сегодня и почему сайту нужна схема, при которой сбой одной
-              компании его не убивает.
+            <p className='text-lg text-mute leading-relaxed'>
+              Что случилось с хостингами в последние недели, что сделать сегодня
+              и почему сайту нужна схема, при которой сбой одной компании его не
+              убивает.
             </p>
           </header>
 
           <figure
-            className='mb-14 overflow-hidden rounded-2xl'
-            style={{ border: '1px solid rgba(255,255,255,0.07)' }}
+            className='mb-14 overflow-hidden'
+            style={{ border: '1px solid #e5e5e5' }}
           >
             <Image
               src={coverImage}
@@ -173,27 +134,25 @@ export function PerenosSaytaNaVydelennyyServerPage() {
             />
           </figure>
 
-          <article className='space-y-14 text-gray-300 leading-relaxed'>
+          <article className='space-y-14 text-[#333] leading-relaxed'>
             <section>
-              <h2 className='text-2xl font-bold text-white mb-4'>
+              <h2 className='text-2xl font-medium text-ink mb-4'>
                 Что случилось
               </h2>
               <p className='mb-4'>
                 В ночь на 2 ноября хостинг Beget подвергся атаке. По заявлению
-                компании, данные части клиентов в облачных серверах и
-                хранилищах уничтожены, часть резервных копий потеряна, а
-                файловые копии сохранились. Попыток скачать или изменить
-                данные клиентов компания не нашла (
-                <Src href={SRC.xakep}>Xakep</Src>,{' '}
+                компании, данные части клиентов в облачных серверах и хранилищах
+                уничтожены, часть резервных копий потеряна, а файловые копии
+                сохранились. Попыток скачать или изменить данные клиентов
+                компания не нашла (<Src href={SRC.xakep}>Xakep</Src>,{' '}
                 <Src href={SRC.kommersant}>Коммерсантъ</Src>,{' '}
                 <Src href={SRC.habr2}>Хабр</Src>).
               </p>
               <p className='mb-4'>
-                В октябре, по сообщению{' '}
-                <Src href={SRC.record}>The Record</Src>, через уязвимость у
-                хостинга FirstVDS украли данные клиентов.
+                В октябре, по сообщению <Src href={SRC.record}>The Record</Src>,
+                через уязвимость у хостинга FirstVDS украли данные клиентов.
               </p>
-              <p className='mb-4 text-sm text-gray-400'>
+              <p className='mb-4 text-sm text-mute'>
                 Всё по заявлениям компаний, сведения на 6 ноября 2026,
                 расследования не завершены.
               </p>
@@ -204,7 +163,7 @@ export function PerenosSaytaNaVydelennyyServerPage() {
             </section>
 
             <section>
-              <h2 className='text-2xl font-bold text-white mb-4'>
+              <h2 className='text-2xl font-medium text-ink mb-4'>
                 Что сделать сегодня
               </h2>
               <NumberedList items={todaySteps} />
@@ -219,7 +178,7 @@ export function PerenosSaytaNaVydelennyyServerPage() {
             </section>
 
             <section>
-              <h2 className='text-2xl font-bold text-white mb-4'>
+              <h2 className='text-2xl font-medium text-ink mb-4'>
                 Главная ошибка: всё лежит у одной компании
               </h2>
               <p className='mb-4'>
@@ -228,20 +187,20 @@ export function PerenosSaytaNaVydelennyyServerPage() {
               </p>
               <p className='mb-6'>
                 Выделенный сервер у той же компании от этого не спасает, если
-                копии лежат там же. По сообщению Хабра, на 4 ноября у Beget
-                была запущена лишь часть серверов, которые обслуживает сама
-                компания. Спасает разнесение:
+                копии лежат там же. По сообщению Хабра, на 4 ноября у Beget была
+                запущена лишь часть серверов, которые обслуживает сама компания.
+                Спасает разнесение:
               </p>
               <figure
                 aria-label='Схема: сайт, резервные копии и домен у разных компаний'
-                className='p-5 sm:p-6 rounded-2xl'
+                className='p-5 sm:p-6'
                 style={tableCard}
               >
                 <div className='grid gap-4 sm:grid-cols-3'>
                   {separation.map(item => (
                     <div
                       key={item.name}
-                      className='p-4 rounded-xl'
+                      className='p-4'
                       style={{
                         border: `1px solid ${item.color}55`,
                         background: `${item.color}12`
@@ -253,8 +212,8 @@ export function PerenosSaytaNaVydelennyyServerPage() {
                       >
                         {item.name}
                       </p>
-                      <p className='text-xs text-gray-300 mb-2'>{item.who}</p>
-                      <p className='text-sm text-gray-400 leading-relaxed'>
+                      <p className='text-xs text-[#333] mb-2'>{item.who}</p>
+                      <p className='text-sm text-mute leading-relaxed'>
                         {item.desc}
                       </p>
                     </div>
@@ -269,7 +228,7 @@ export function PerenosSaytaNaVydelennyyServerPage() {
             </section>
 
             <section>
-              <h2 className='text-2xl font-bold text-white mb-4'>
+              <h2 className='text-2xl font-medium text-ink mb-4'>
                 Что даёт выделенный сервер с Coolify
               </h2>
               <p className='mb-4'>
@@ -283,15 +242,9 @@ export function PerenosSaytaNaVydelennyyServerPage() {
               </p>
               <div className='grid gap-4 sm:grid-cols-2'>
                 {benefits.map(item => (
-                  <div
-                    key={item.title}
-                    className='p-5 rounded-2xl'
-                    style={tableCard}
-                  >
-                    <p className='font-semibold text-white mb-2'>
-                      {item.title}
-                    </p>
-                    <p className='text-sm text-gray-400 leading-relaxed'>
+                  <div key={item.title} className='p-5' style={tableCard}>
+                    <p className='font-semibold text-ink mb-2'>{item.title}</p>
+                    <p className='text-sm text-mute leading-relaxed'>
                       {item.desc}
                     </p>
                   </div>
@@ -304,12 +257,13 @@ export function PerenosSaytaNaVydelennyyServerPage() {
             </section>
 
             <section>
-              <h2 className='text-2xl font-bold text-white mb-4'>
+              <h2 className='text-2xl font-medium text-ink mb-4'>
                 Минусы и кому это не нужно
               </h2>
               <p className='mb-4'>
-                Выделенный сервер нужно обслуживать: обновлять, следить за копиями и
-                доступностью. Для этого нужен человек, сотрудник или подрядчик.
+                Выделенный сервер нужно обслуживать: обновлять, следить за
+                копиями и доступностью. Для этого нужен человек, сотрудник или
+                подрядчик.
               </p>
               <p className='mb-4'>
                 В любых программах, включая Coolify, находят ошибки в защите (
@@ -323,35 +277,35 @@ export function PerenosSaytaNaVydelennyyServerPage() {
               <div className='space-y-3'>
                 {notNeeded.map(item => (
                   <div key={item} className='flex items-start gap-3'>
-                    <span className='mt-0.5 shrink-0 w-5 h-5 rounded-md border border-red-400/40 flex items-center justify-center text-xs text-red-300'>
+                    <span className='mt-0.5 shrink-0 w-5 h-5 rounded-md border border-r-line flex items-center justify-center text-xs text-red-600'>
                       ×
                     </span>
-                    <span className='text-sm text-gray-300'>{item}</span>
+                    <span className='text-sm text-[#333]'>{item}</span>
                   </div>
                 ))}
               </div>
             </section>
 
             <section>
-              <h2 className='text-2xl font-bold text-white mb-4'>
+              <h2 className='text-2xl font-medium text-ink mb-4'>
                 Как проходит перенос на выделенный сервер
               </h2>
-              <div className='mb-6 overflow-hidden rounded-2xl' style={tableCard}>
-                <div className='grid grid-cols-2 border-b border-white/10 text-sm font-semibold'>
-                  <p className='p-4 text-gray-300'>На обычном хостинге</p>
-                  <p className='p-4 text-orange-300'>На выделенном сервере</p>
+              <div className='mb-6 overflow-hidden' style={tableCard}>
+                <div className='grid grid-cols-2 border-b border-line text-sm font-semibold'>
+                  <p className='p-4 text-[#333]'>На обычном хостинге</p>
+                  <p className='p-4 text-ink'>На выделенном сервере</p>
                 </div>
                 {beforeAfter.map(row => (
                   <div
                     key={row.label}
-                    className='border-b border-white/5 last:border-0'
+                    className='border-b border-line last:border-0'
                   >
-                    <p className='px-4 pt-4 text-xs uppercase tracking-wide text-gray-400'>
+                    <p className='px-4 pt-4 text-xs uppercase tracking-wide text-mute'>
                       {row.label}
                     </p>
                     <div className='grid grid-cols-2 text-sm'>
-                      <p className='p-4 text-gray-400'>{row.before}</p>
-                      <p className='p-4 text-white'>{row.after}</p>
+                      <p className='p-4 text-mute'>{row.before}</p>
+                      <p className='p-4 text-ink'>{row.after}</p>
                     </div>
                   </div>
                 ))}
@@ -361,14 +315,14 @@ export function PerenosSaytaNaVydelennyyServerPage() {
 
             <section>
               <div
-                className='flex flex-col sm:flex-row items-start sm:items-center gap-4 p-5 rounded-2xl'
+                className='flex flex-col sm:flex-row items-start sm:items-center gap-4 p-5'
                 style={calloutStyle}
               >
                 <div className='flex-1'>
-                  <p className='font-semibold text-white mb-1'>
+                  <p className='font-semibold text-ink mb-1'>
                     Возьму рутину на себя
                   </p>
-                  <p className='text-sm text-gray-400'>
+                  <p className='text-sm text-mute'>
                     Просто напишите в Telegram.
                   </p>
                 </div>
@@ -376,7 +330,7 @@ export function PerenosSaytaNaVydelennyyServerPage() {
                   href='https://t.me/vitalyvronsky'
                   target='_blank'
                   rel='noopener noreferrer'
-                  className='shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white transition-all hover:scale-105 whitespace-nowrap'
+                  className='shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white transition-all whitespace-nowrap'
                   style={ctaStyle}
                 >
                   Написать в Telegram →
@@ -385,18 +339,14 @@ export function PerenosSaytaNaVydelennyyServerPage() {
             </section>
 
             <section>
-              <h2 className='text-2xl font-bold text-white mb-6'>
+              <h2 className='text-2xl font-medium text-ink mb-6'>
                 Частые вопросы
               </h2>
               <div className='space-y-4'>
                 {faq.map(item => (
-                  <div
-                    key={item.q}
-                    className='p-5 rounded-2xl'
-                    style={tableCard}
-                  >
-                    <h3 className='font-semibold text-white mb-2'>{item.q}</h3>
-                    <p className='text-sm text-gray-400 leading-relaxed'>
+                  <div key={item.q} className='p-5' style={tableCard}>
+                    <h3 className='font-semibold text-ink mb-2'>{item.q}</h3>
+                    <p className='text-sm text-mute leading-relaxed'>
                       {item.a}
                     </p>
                   </div>
@@ -405,10 +355,10 @@ export function PerenosSaytaNaVydelennyyServerPage() {
             </section>
           </article>
 
-          <div className='mt-12 pt-8 border-t border-white/10 flex flex-wrap gap-6'>
+          <div className='mt-12 pt-8 border-t border-line flex flex-wrap gap-6'>
             <Link
               href={ROUTES.home}
-              className='inline-flex items-center gap-2 text-sm text-gray-400 hover:text-gray-200 transition-colors'
+              className='inline-flex items-center gap-2 text-sm text-mute hover:text-ink transition-colors'
             >
               <svg width='16' height='16' viewBox='0 0 16 16' fill='none'>
                 <path
@@ -423,7 +373,7 @@ export function PerenosSaytaNaVydelennyyServerPage() {
             </Link>
             <Link
               href={BLOG_ROUTES.avtomatizaciyaBiznesa}
-              className='inline-flex items-center gap-2 text-sm text-gray-400 hover:text-gray-200 transition-colors'
+              className='inline-flex items-center gap-2 text-sm text-mute hover:text-ink transition-colors'
             >
               Читать: автоматизация бизнеса
               <svg width='16' height='16' viewBox='0 0 16 16' fill='none'>

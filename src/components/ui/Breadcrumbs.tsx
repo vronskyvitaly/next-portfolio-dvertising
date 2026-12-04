@@ -11,26 +11,26 @@ export interface Crumb {
  */
 export default function Breadcrumbs({ items }: { items: Crumb[] }) {
   return (
-    <nav aria-label='Хлебные крошки' className='mb-8'>
-      <ol className='flex flex-wrap items-center gap-2 text-sm text-gray-500'>
+    <nav aria-label='Хлебные крошки' className='relative z-10 mb-8'>
+      <ol className='flex flex-wrap items-center gap-2 text-sm text-mute'>
         {items.map((item, index) => {
           const isLast = index === items.length - 1
           return (
             <li key={item.path} className='flex items-center gap-2'>
               {isLast ? (
-                <span aria-current='page' className='text-gray-400'>
+                <span aria-current='page' className='text-mute'>
                   {item.name}
                 </span>
               ) : (
                 <Link
                   href={item.path}
-                  className='hover:text-gray-300 transition-colors'
+                  className='hover:text-ink transition-colors'
                 >
                   {item.name}
                 </Link>
               )}
               {!isLast && (
-                <span aria-hidden='true' className='text-gray-700'>
+                <span aria-hidden='true' className='text-mute'>
                   /
                 </span>
               )}

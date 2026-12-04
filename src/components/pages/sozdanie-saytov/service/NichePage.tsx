@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import Breadcrumbs from '@/components/ui/Breadcrumbs'
 import FaqList from '@/components/ui/FaqList'
-import Footer from '@/components/layout/Footer'
 import JsonLd from '@/components/seo/JsonLd'
 import ContactCta from '@/components/sections/shared/ContactCta'
 import { contacts, SITE_URL } from '@/config/contacts'
@@ -47,50 +46,30 @@ export default function NichePage({ niche }: { niche: NicheType }) {
   return (
     <>
       <JsonLd data={jsonLd} />
-      <main className='min-h-screen bg-[#0a0a0a] text-white'>
-        {/* Фон */}
-        <div
-          aria-hidden='true'
-          className='fixed inset-0 pointer-events-none'
-          style={{
-            backgroundImage:
-              'radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px)',
-            backgroundSize: '32px 32px'
-          }}
-        />
-        <div
-          aria-hidden='true'
-          className='fixed top-0 right-0 w-162.5 h-125 rounded-full pointer-events-none'
-          style={{
-            background: `radial-gradient(circle, ${niche.accent}14 0%, rgba(0,112,243,0.05) 50%, transparent 70%)`,
-            filter: 'blur(80px)'
-          }}
-        />
-
+      <main>
         <div className='relative z-10'>
           {/* Хиро */}
-          <section className='px-6 pt-12 pb-16 sm:pt-16 sm:pb-20'>
-            <div className='max-w-5xl mx-auto'>
+          <section className='px-4 sm:px-[3vw] pt-12 pb-16 sm:pt-16 sm:pb-20'>
+            <div className='w-full'>
               <Breadcrumbs items={crumbs} />
 
-              <h1 className='text-3xl sm:text-4xl md:text-5xl font-bold leading-tight tracking-tight mb-6'>
+              <h1 className='display text-[clamp(3.25rem,10vw,10.5rem)] leading-[1.02]! mb-8'>
                 {niche.h1}
               </h1>
 
-              <p className='text-base sm:text-xl text-gray-400 max-w-2xl leading-relaxed mb-8'>
+              <p className='text-base sm:text-xl text-mute max-w-2xl leading-relaxed mb-8'>
                 {niche.lead}
               </p>
 
               {/* Цена и срок */}
               <div className='grid grid-cols-2 gap-4 max-w-md mb-8'>
                 <div
-                  className='rounded-2xl px-5 py-4'
+                  className='px-5 py-4'
                   style={{
-                    background: 'rgba(255,255,255,0.03)',
-                    border: '1px solid rgba(255,255,255,0.07)'
+                    background: '#f5f5f5'
                   }}
                 >
-                  <div className='text-xs uppercase tracking-widest text-[#555] mb-1'>
+                  <div className='text-xs uppercase tracking-widest text-mute mb-1'>
                     Цена
                   </div>
                   <div
@@ -101,16 +80,15 @@ export default function NichePage({ niche }: { niche: NicheType }) {
                   </div>
                 </div>
                 <div
-                  className='rounded-2xl px-5 py-4'
+                  className='px-5 py-4'
                   style={{
-                    background: 'rgba(255,255,255,0.03)',
-                    border: '1px solid rgba(255,255,255,0.07)'
+                    background: '#f5f5f5'
                   }}
                 >
-                  <div className='text-xs uppercase tracking-widest text-[#555] mb-1'>
+                  <div className='text-xs uppercase tracking-widest text-mute mb-1'>
                     Срок
                   </div>
-                  <div className='text-lg font-bold text-white'>
+                  <div className='text-lg font-bold text-ink'>
                     {service.duration}
                   </div>
                 </div>
@@ -119,22 +97,17 @@ export default function NichePage({ niche }: { niche: NicheType }) {
               <div className='flex flex-col sm:flex-row gap-3'>
                 <a
                   href='#zayavka'
-                  className='inline-flex items-center justify-center px-8 py-4 rounded-full font-semibold text-white text-base transition-all hover:scale-105'
+                  className='inline-flex items-center justify-center px-8 py-4 rounded-full font-semibold text-white text-base transition-all'
                   style={{
-                    background: 'linear-gradient(135deg, #7d2cc8, #0070f3)',
-                    boxShadow: '0 0 32px rgba(125,44,200,0.4)'
+                    background: '#111'
                   }}
                 >
-                  Обсудить проект →
+                  Оставить заявку ↓
                 </a>
                 <a
                   href={contacts.phoneHref}
-                  className='inline-flex items-center justify-center px-8 py-4 rounded-full font-semibold text-base transition-all hover:scale-105'
-                  style={{
-                    border: '1px solid rgba(255,255,255,0.12)',
-                    background: 'rgba(255,255,255,0.04)',
-                    color: 'rgba(255,255,255,0.8)'
-                  }}
+                  className='inline-flex items-center justify-center px-8 py-4 rounded-full font-semibold text-base transition-all'
+                  style={{ border: '1.5px solid #111', color: '#111' }}
                 >
                   {contacts.phone}
                 </a>
@@ -143,42 +116,43 @@ export default function NichePage({ niche }: { niche: NicheType }) {
           </section>
 
           {/* Задачи */}
-          <section className='py-16 sm:py-20 px-6 bg-[#0d0d0d]'>
-            <div className='max-w-5xl mx-auto'>
-              <h2 className='text-2xl sm:text-3xl font-bold mb-8'>
+          <section className='py-16 sm:py-20 px-4 sm:px-[3vw] bg-white'>
+            <div className='w-full'>
+              <h2 className='text-2xl font-medium mb-6'>
                 С какими задачами приходят
               </h2>
-              <ul className='grid sm:grid-cols-2 gap-x-8 gap-y-4'>
-                {niche.tasks.map(item => (
-                  <li key={item} className='flex gap-3 text-base text-gray-300'>
+              <ol className='grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 border-t-2 border-ink'>
+                {niche.tasks.map((item, i) => (
+                  <li
+                    key={item}
+                    className='group flex items-baseline gap-5 py-6 border-b border-line'
+                  >
                     <span
                       aria-hidden='true'
-                      className='mt-1 shrink-0 text-sm'
-                      style={{ color: niche.accent }}
+                      className='display text-outline text-5xl w-16 shrink-0 transition-[-webkit-text-fill-color] duration-300 group-hover:[-webkit-text-fill-color:#111]'
                     >
-                      →
+                      {String(i + 1).padStart(2, '0')}
                     </span>
-                    <span className='leading-relaxed'>{item}</span>
+                    <span className='text-lg font-medium leading-snug'>{item}</span>
                   </li>
                 ))}
-              </ul>
+              </ol>
             </div>
           </section>
 
           {/* Что нужно сайту отрасли */}
-          <section className='py-16 sm:py-20 px-6'>
-            <div className='max-w-5xl mx-auto'>
-              <h2 className='text-2xl sm:text-3xl font-bold mb-8'>
+          <section className='py-16 sm:py-20 px-4 sm:px-[3vw]'>
+            <div className='w-full'>
+              <h2 className='text-2xl font-medium mb-8'>
                 Что закладываю в структуру
               </h2>
               <div className='grid sm:grid-cols-2 gap-4'>
                 {niche.features.map(item => (
                   <div
                     key={item.title}
-                    className='p-6 rounded-2xl'
+                    className='p-6'
                     style={{
-                      background: 'rgba(255,255,255,0.03)',
-                      border: '1px solid rgba(255,255,255,0.07)'
+                      background: '#f5f5f5'
                     }}
                   >
                     <h3
@@ -187,7 +161,7 @@ export default function NichePage({ niche }: { niche: NicheType }) {
                     >
                       {item.title}
                     </h3>
-                    <p className='text-sm text-gray-400 leading-relaxed'>
+                    <p className='text-sm text-mute leading-relaxed'>
                       {item.desc}
                     </p>
                   </div>
@@ -196,45 +170,26 @@ export default function NichePage({ niche }: { niche: NicheType }) {
             </div>
           </section>
 
-          {/* Основной текст */}
-          <section className='py-16 sm:py-20 px-6 bg-[#0d0d0d]'>
-            <div className='max-w-5xl mx-auto flex flex-col gap-12 [&>article]:max-w-3xl'>
-              {niche.sections.map(block => (
-                <article key={block.title}>
-                  <h2 className='text-2xl sm:text-3xl font-bold mb-5'>
-                    {block.title}
-                  </h2>
-                  {block.paragraphs.map(paragraph => (
-                    <p
-                      key={paragraph.slice(0, 40)}
-                      className='text-base text-gray-400 leading-relaxed mb-4 last:mb-0'
-                    >
-                      {paragraph}
-                    </p>
-                  ))}
-                </article>
-              ))}
-
-              <article>
-                <p className='text-base text-gray-400 leading-relaxed'>
-                  По составу работ и цене такой проект ближе всего к формату{' '}
-                  <Link
-                    href={servicePath(service.slug)}
-                    className='text-purple-300 hover:text-purple-200 underline underline-offset-2'
-                  >
-                    {service.name.toLowerCase()}
-                  </Link>{' '}
-                  — там подробно расписано, что входит в базовую цену и что
-                  считается отдельно.
-                </p>
-              </article>
+          {/* Основной текст: свёрнут в аккордеон — заголовки видны сразу, текст по клику и в индексе */}
+          <section className='py-16 sm:py-20 px-4 sm:px-[3vw] grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] gap-x-12 gap-y-8'>
+            <div>
+              <h2 className='text-2xl font-medium mb-3'>Подробнее о задаче</h2>
+              <p className='text-mute max-w-sm'>
+                Коротко по главным вопросам — раскройте то, что важно вам
+              </p>
             </div>
+            <FaqList
+              items={niche.sections.map(block => ({
+                q: block.title,
+                a: block.paragraphs
+              }))}
+            />
           </section>
 
           {/* FAQ */}
-          <section className='py-16 sm:py-20 px-6'>
-            <div className='max-w-5xl mx-auto'>
-              <h2 className='text-2xl sm:text-3xl font-bold mb-10'>
+          <section className='py-16 sm:py-20 px-4 sm:px-[3vw]'>
+            <div className='w-full'>
+              <h2 className='text-2xl font-medium mb-10'>
                 Частые вопросы
               </h2>
               <FaqList items={niche.faq} />
@@ -242,12 +197,14 @@ export default function NichePage({ niche }: { niche: NicheType }) {
           </section>
 
           {/* Заявка */}
-          <section id='zayavka' className='py-16 sm:py-20 px-6 bg-[#0d0d0d]'>
-            <div className='max-w-5xl mx-auto'>
-              <h2 className='text-2xl sm:text-3xl font-bold mb-4'>
-                Обсудим ваш проект
+          <section id='zayavka' className='py-16 sm:py-20 px-4 sm:px-[3vw] bg-white'>
+            <div className='w-full'>
+              <h2 className='display text-[clamp(3.5rem,11vw,11rem)] leading-[0.92]! mb-6'>
+                Обсудим
+                <br />
+                <span className='text-outline'>ваш проект</span>
               </h2>
-              <p className='text-gray-400 mb-8 max-w-2xl leading-relaxed'>
+              <p className='text-mute mb-8 max-w-2xl leading-relaxed'>
                 Разбор задачи занимает 20–30 минут. По итогам у вас есть
                 понимание объёма, цены и сроков — без обязательств продолжать.
               </p>
@@ -256,11 +213,11 @@ export default function NichePage({ niche }: { niche: NicheType }) {
           </section>
 
           {/* Перелинковка */}
-          <section className='py-16 sm:py-20 px-6'>
-            <div className='max-w-5xl mx-auto'>
+          <section className='py-16 sm:py-20 px-4 sm:px-[3vw]'>
+            <div className='w-full'>
               {relatedPosts.length > 0 && (
                 <>
-                  <h2 className='text-2xl sm:text-3xl font-bold mb-8'>
+                  <h2 className='text-2xl font-medium mb-8'>
                     Подробнее в статьях
                   </h2>
                   <div className='grid sm:grid-cols-3 gap-4 mb-16'>
@@ -268,12 +225,12 @@ export default function NichePage({ niche }: { niche: NicheType }) {
                       <Link
                         key={post.slug}
                         href={blogPath(post.slug)}
-                        className='group p-5 rounded-2xl border border-white/8 bg-white/3 hover:border-purple-500/30 hover:bg-white/5 transition-all'
+                        className='group p-5 border border-line bg-soft hover:border-ink hover:bg-soft transition-all'
                       >
-                        <h3 className='text-base font-semibold text-white mb-2 group-hover:text-purple-300 transition-colors leading-snug'>
+                        <h3 className='text-base font-semibold text-ink mb-2 group-hover:text-mute transition-colors leading-snug'>
                           {post.title}
                         </h3>
-                        <p className='text-sm text-gray-400 leading-relaxed'>
+                        <p className='text-sm text-mute leading-relaxed'>
                           {post.excerpt}
                         </p>
                       </Link>
@@ -282,7 +239,7 @@ export default function NichePage({ niche }: { niche: NicheType }) {
                 </>
               )}
 
-              <h2 className='text-2xl sm:text-3xl font-bold mb-8'>
+              <h2 className='text-2xl font-medium mb-8'>
                 Сайты для других отраслей
               </h2>
               <div className='grid sm:grid-cols-3 gap-4 mb-10'>
@@ -290,12 +247,12 @@ export default function NichePage({ niche }: { niche: NicheType }) {
                   <Link
                     key={item.slug}
                     href={servicePath(item.slug)}
-                    className='group p-5 rounded-2xl border border-white/8 bg-white/3 hover:border-purple-500/30 hover:bg-white/5 transition-all'
+                    className='group p-5 border border-line bg-soft hover:border-ink hover:bg-soft transition-all'
                   >
-                    <h3 className='text-base font-semibold text-white mb-2 group-hover:text-purple-300 transition-colors'>
+                    <h3 className='text-base font-semibold text-ink mb-2 group-hover:text-mute transition-colors'>
                       {item.name}
                     </h3>
-                    <p className='text-sm text-gray-400 leading-relaxed mb-3'>
+                    <p className='text-sm text-mute leading-relaxed mb-3'>
                       {item.purpose}
                     </p>
                     <span
@@ -310,7 +267,7 @@ export default function NichePage({ niche }: { niche: NicheType }) {
 
               <Link
                 href={ROUTES.services}
-                className='inline-flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors'
+                className='inline-flex items-center gap-2 text-sm text-mute hover:text-ink transition-colors'
               >
                 ← Все услуги по созданию сайтов
               </Link>
@@ -318,7 +275,6 @@ export default function NichePage({ niche }: { niche: NicheType }) {
           </section>
         </div>
 
-        <Footer />
       </main>
     </>
   )

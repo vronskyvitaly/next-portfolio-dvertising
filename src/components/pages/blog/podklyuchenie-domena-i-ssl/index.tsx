@@ -14,27 +14,26 @@ import {
   faq
 } from '@/common/data/pages/blog/podklyuchenie-domena-i-ssl'
 
-const linkCls =
-  'text-teal-300 hover:text-teal-200 underline underline-offset-2'
+const linkCls = 'text-ink hover:text-mute underline underline-offset-2'
 
 const tableCard = {
-  border: '1px solid rgba(255,255,255,0.07)',
-  background: 'rgba(255,255,255,0.025)'
+  border: '1px solid #e5e5e5',
+  background: '#f5f5f5'
 }
 
 const ctaStyle = {
-  background: 'linear-gradient(135deg, #0f766e, #115e59)'
+  background: '#111'
 }
 
 const calloutStyle = {
-  background: 'rgba(45,212,191,0.08)',
-  border: '1px solid rgba(45,212,191,0.25)'
+  background: '#f5f5f5',
+  border: '1px solid #e5e5e5'
 }
 
 function Callout({ children }: { children: ReactNode }) {
   return (
-    <div className='mt-6 p-5 rounded-2xl' style={calloutStyle}>
-      <p className='text-teal-100 font-medium leading-relaxed'>{children}</p>
+    <div className='mt-6 p-5' style={calloutStyle}>
+      <p className='text-ink font-medium leading-relaxed'>{children}</p>
     </div>
   )
 }
@@ -58,7 +57,7 @@ function TelegramButton({ label }: { label: string }) {
       href='https://t.me/vitalyvronsky'
       target='_blank'
       rel='noopener noreferrer'
-      className='shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white transition-all hover:scale-105 whitespace-nowrap'
+      className='shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white transition-all whitespace-nowrap'
       style={ctaStyle}
     >
       {label}
@@ -66,28 +65,20 @@ function TelegramButton({ label }: { label: string }) {
   )
 }
 
-function NumberedList({
-  items
-}: {
-  items: { title: string; desc: string }[]
-}) {
+function NumberedList({ items }: { items: { title: string; desc: string }[] }) {
   return (
     <ol className='space-y-4'>
       {items.map((item, i) => (
-        <li
-          key={item.title}
-          className='flex gap-4 p-4 rounded-xl'
-          style={tableCard}
-        >
+        <li key={item.title} className='flex gap-4 p-4' style={tableCard}>
           <span
             className='shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold'
-            style={{ background: 'rgba(45,212,191,0.18)', color: '#99f6e4' }}
+            style={{ background: '#f5f5f5', color: '#111' }}
           >
             {i + 1}
           </span>
           <div>
-            <p className='font-semibold text-white mb-1'>{item.title}</p>
-            <p className='text-sm text-gray-400'>{item.desc}</p>
+            <p className='font-semibold text-ink mb-1'>{item.title}</p>
+            <p className='text-sm text-mute'>{item.desc}</p>
           </div>
         </li>
       ))}
@@ -108,71 +99,42 @@ export function PodklyuchenieDomenaISslPage() {
         type='application/ld+json'
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <main className='min-h-screen bg-[#0a0a0a] text-white'>
-        <div
-          aria-hidden='true'
-          className='fixed inset-0 pointer-events-none'
-          style={{
-            backgroundImage:
-              'radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px)',
-            backgroundSize: '32px 32px'
-          }}
-        />
-        <div
-          aria-hidden='true'
-          className='fixed top-0 right-0 w-162.5 h-125 rounded-full pointer-events-none'
-          style={{
-            background:
-              'radial-gradient(circle, rgba(45,212,191,0.09) 0%, rgba(15,118,110,0.06) 50%, transparent 70%)',
-            filter: 'blur(80px)'
-          }}
-        />
-
-        <div className='relative z-10 max-w-3xl mx-auto px-6 py-16 sm:py-24'>
+      <main>
+        <div className='max-w-3xl mx-auto px-4 sm:px-6 py-12 sm:py-16'>
           <BlogBreadcrumbs path={URL_PATH} />
 
           <header className='mb-12'>
             <div className='flex flex-wrap gap-2 mb-6'>
               <span
                 className='text-xs px-3 py-1 rounded-full'
-                style={{
-                  border: '1px solid rgba(45,212,191,0.35)',
-                  background: 'rgba(45,212,191,0.1)',
-                  color: '#5eead4'
-                }}
+                style={{ background: '#f5f5f5', color: '#111' }}
               >
                 Домены и SSL
               </span>
-              <span className='text-xs px-3 py-1 rounded-full border border-white/10 text-gray-400'>
+              <span className='text-xs px-3 py-1 rounded-full border border-line text-mute'>
                 {publishedFormatted}
               </span>
-              <span className='text-xs px-3 py-1 rounded-full border border-white/10 text-gray-400'>
+              <span className='text-xs px-3 py-1 rounded-full border border-line text-mute'>
                 6 мин чтения
               </span>
             </div>
 
-            <h1 className='text-3xl sm:text-4xl md:text-5xl font-bold leading-tight tracking-tight mb-6'>
+            <h1 className='display text-[clamp(2.5rem,6vw,4.75rem)] leading-[1.02]! mb-8'>
               Подключение домена и{' '}
-              <span
-                className='bg-clip-text text-transparent'
-                style={{
-                  backgroundImage:
-                    'linear-gradient(90deg, #99f6e4, #2dd4bf, #38bdf8)'
-                }}
-              >
+              <span className='text-outline'>
                 SSL-сертификата: инструкция для владельца сайта
               </span>
             </h1>
 
-            <p className='text-lg text-gray-400 leading-relaxed'>
+            <p className='text-lg text-mute leading-relaxed'>
               Как привязать домен к сайту, включить https и что делать, если
               сайт не открывается или браузер пишет «Не защищено».
             </p>
           </header>
 
           <figure
-            className='mb-14 overflow-hidden rounded-2xl'
-            style={{ border: '1px solid rgba(255,255,255,0.07)' }}
+            className='mb-14 overflow-hidden'
+            style={{ border: '1px solid #e5e5e5' }}
           >
             <Image
               src={coverImage}
@@ -184,9 +146,9 @@ export function PodklyuchenieDomenaISslPage() {
             />
           </figure>
 
-          <article className='space-y-14 text-gray-300 leading-relaxed'>
+          <article className='space-y-14 text-[#333] leading-relaxed'>
             <section>
-              <h2 className='text-2xl font-bold text-white mb-4'>
+              <h2 className='text-2xl font-medium text-ink mb-4'>
                 Что такое домен и SSL и зачем они бизнесу
               </h2>
               <p className='mb-4'>
@@ -194,19 +156,20 @@ export function PodklyuchenieDomenaISslPage() {
                 заявку» и видит в адресной строке надпись «Не защищено». Часть
                 людей закрывает страницу, не дочитав. Справка Chrome говорит
                 прямо: на сайте без https данные могут увидеть и изменить
-                посторонние, а у браузера есть режим, в котором он
-                предупреждает о таких сайтах отдельным сообщением (
+                посторонние, а у браузера есть режим, в котором он предупреждает
+                о таких сайтах отдельным сообщением (
                 <Src href={SRC.chrome}>справка Chrome</Src>).
               </p>
               <p className='mb-6'>
-                Чтобы предупреждения не было, сайту нужны домен и SSL-сертификат.
-                Вот что означают слова, которые встретятся дальше.
+                Чтобы предупреждения не было, сайту нужны домен и
+                SSL-сертификат. Вот что означают слова, которые встретятся
+                дальше.
               </p>
               <NumberedList items={terms} />
             </section>
 
             <section>
-              <h2 className='text-2xl font-bold text-white mb-4'>
+              <h2 className='text-2xl font-medium text-ink mb-4'>
                 Как выбрать домен и на кого его оформить
               </h2>
               <p className='mb-6'>
@@ -218,16 +181,16 @@ export function PodklyuchenieDomenaISslPage() {
               <Callout>
                 Оформляйте домен на себя, а доступ к кабинету регистратора
                 держите у себя. Если домен записан на разработчика или
-                сотрудника, при расставании вы не сможете продлить или
-                перенести его без их участия. Забыли продлить, и сайт
-                пропадает. Владельцем в зонах .ru и .рф считается тот, на кого
-                домен зарегистрирован, а данные о нём должны быть точными (
+                сотрудника, при расставании вы не сможете продлить или перенести
+                его без их участия. Забыли продлить, и сайт пропадает.
+                Владельцем в зонах .ru и .рф считается тот, на кого домен
+                зарегистрирован, а данные о нём должны быть точными (
                 <Src href={SRC.cctld}>Координационный центр</Src>).
               </Callout>
             </section>
 
             <section>
-              <h2 className='text-2xl font-bold text-white mb-4'>
+              <h2 className='text-2xl font-medium text-ink mb-4'>
                 Как подключить домен к сайту по шагам
               </h2>
               <p className='mb-6'>
@@ -237,8 +200,8 @@ export function PodklyuchenieDomenaISslPage() {
               </p>
               <NumberedList items={connectSteps} />
               <p className='mt-6'>
-                Есть второй способ: передать управление DNS хостингу, заменив
-                у регистратора серверы имён на указанные в панели хостинга. Он
+                Есть второй способ: передать управление DNS хостингу, заменив у
+                регистратора серверы имён на указанные в панели хостинга. Он
                 подходит, если хостинг и сайт у одной компании (
                 <Src href={SRC.timeweb}>пример у Timeweb</Src>).
               </p>
@@ -246,26 +209,23 @@ export function PodklyuchenieDomenaISslPage() {
 
             <section>
               <div
-                className='p-6 rounded-2xl'
+                className='p-6'
                 style={{
-                  background:
-                    'linear-gradient(135deg, rgba(45,212,191,0.14), rgba(56,189,248,0.08))',
-                  border: '1px solid rgba(45,212,191,0.35)'
+                  background: '#f5f5f5'
                 }}
               >
-                <p className='text-xs uppercase tracking-wide text-teal-300 mb-2'>
+                <p className='text-xs uppercase tracking-wide text-ink mb-2'>
                   Подарок от автора
                 </p>
-                <h2 className='text-2xl font-bold text-white mb-3'>
+                <h2 className='text-2xl font-medium text-ink mb-3'>
                   Подключение свободного домена и SSL-сертификат в подарок
                 </h2>
                 <p className='mb-3'>
-                  Делаю сайты и сам подключаю домен и
-                  сертификат. Свободный домен это тот, который ещё никем не
-                  занят. Подключу его к вашему сайту и выпущу SSL-сертификат,
-                  всё это в подарок.
+                  Делаю сайты и сам подключаю домен и сертификат. Свободный
+                  домен это тот, который ещё никем не занят. Подключу его к
+                  вашему сайту и выпущу SSL-сертификат, всё это в подарок.
                 </p>
-                <p className='mb-5 text-sm text-gray-400'>
+                <p className='mb-5 text-sm text-mute'>
                   Напишите в Telegram, расскажу, как это работает для вашего
                   сайта. Про сам сайт под ключ есть отдельная страница:{' '}
                   <Link href={ROUTES.services} className={linkCls}>
@@ -278,14 +238,13 @@ export function PodklyuchenieDomenaISslPage() {
             </section>
 
             <section>
-              <h2 className='text-2xl font-bold text-white mb-4'>
+              <h2 className='text-2xl font-medium text-ink mb-4'>
                 Какой SSL-сертификат нужен
               </h2>
               <p className='mb-4'>
                 Для сайта услуг, лендинга и интернет-магазина обычно хватает
                 бесплатного сертификата Let&rsquo;s Encrypt. Он ничего не стоит
-                (
-                <Src href={SRC.letsEncryptFaq}>FAQ Let&rsquo;s Encrypt</Src>),
+                (<Src href={SRC.letsEncryptFaq}>FAQ Let&rsquo;s Encrypt</Src>),
                 проверяет, что домен ваш, и включает то же шифрование, что и
                 платный.
               </p>
@@ -299,15 +258,14 @@ export function PodklyuchenieDomenaISslPage() {
                 Сроки у сертификатов короткие, и они сокращаются. Сейчас
                 Let&rsquo;s Encrypt выдаёт сертификаты на 90 дней и по плану
                 перейдёт на 64 дня в феврале 2027 года, а затем на 45 дней в
-                феврале 2028 (
-                <Src href={SRC.letsEncrypt45}>анонс</Src>). Поэтому
-                продление должно идти автоматически: вручную раз в несколько
-                недель его забывают.
+                феврале 2028 (<Src href={SRC.letsEncrypt45}>анонс</Src>).
+                Поэтому продление должно идти автоматически: вручную раз в
+                несколько недель его забывают.
               </p>
               <p>
                 Мой сайт работает на сервере с Coolify. Он сам выпускает
-                сертификаты Let&rsquo;s Encrypt для домена и сам их
-                продлевает, так написано в{' '}
+                сертификаты Let&rsquo;s Encrypt для домена и сам их продлевает,
+                так написано в{' '}
                 <Src href={SRC.coolifyDomains}>документации Coolify</Src>.
                 Условие одно: домен должен вести на сервер, а порты 80 и 443
                 должны быть открыты. Как устроен такой сервер, я разбирал в
@@ -332,29 +290,23 @@ export function PodklyuchenieDomenaISslPage() {
             </section>
 
             <section>
-              <h2 className='text-2xl font-bold text-white mb-4'>
+              <h2 className='text-2xl font-medium text-ink mb-4'>
                 Частые проблемы и что с ними делать
               </h2>
               <div className='grid gap-4 sm:grid-cols-2'>
                 {problems.map(item => (
-                  <div
-                    key={item.title}
-                    className='p-5 rounded-2xl'
-                    style={tableCard}
-                  >
-                    <p className='font-semibold text-white mb-3'>
-                      {item.title}
-                    </p>
-                    <p className='text-xs uppercase tracking-wide text-gray-400 mb-1'>
+                  <div key={item.title} className='p-5' style={tableCard}>
+                    <p className='font-semibold text-ink mb-3'>{item.title}</p>
+                    <p className='text-xs uppercase tracking-wide text-mute mb-1'>
                       Признак
                     </p>
-                    <p className='text-sm text-gray-300 mb-3 leading-relaxed'>
+                    <p className='text-sm text-[#333] mb-3 leading-relaxed'>
                       {item.sign}
                     </p>
-                    <p className='text-xs uppercase tracking-wide text-gray-400 mb-1'>
+                    <p className='text-xs uppercase tracking-wide text-mute mb-1'>
                       Что делать
                     </p>
-                    <p className='text-sm text-gray-400 leading-relaxed'>
+                    <p className='text-sm text-mute leading-relaxed'>
                       {item.fix}
                     </p>
                   </div>
@@ -364,14 +316,14 @@ export function PodklyuchenieDomenaISslPage() {
 
             <section>
               <div
-                className='flex flex-col sm:flex-row items-start sm:items-center gap-4 p-5 rounded-2xl'
+                className='flex flex-col sm:flex-row items-start sm:items-center gap-4 p-5'
                 style={calloutStyle}
               >
                 <div className='flex-1'>
-                  <p className='font-semibold text-white mb-1'>
+                  <p className='font-semibold text-ink mb-1'>
                     Возьму рутину на себя
                   </p>
-                  <p className='text-sm text-gray-400'>
+                  <p className='text-sm text-mute'>
                     Просто напишите в Telegram. Подключение свободного домена и
                     SSL-сертификат в подарок.
                   </p>
@@ -381,18 +333,14 @@ export function PodklyuchenieDomenaISslPage() {
             </section>
 
             <section>
-              <h2 className='text-2xl font-bold text-white mb-6'>
+              <h2 className='text-2xl font-medium text-ink mb-6'>
                 Частые вопросы
               </h2>
               <div className='space-y-4'>
                 {faq.map(item => (
-                  <div
-                    key={item.q}
-                    className='p-5 rounded-2xl'
-                    style={tableCard}
-                  >
-                    <h3 className='font-semibold text-white mb-2'>{item.q}</h3>
-                    <p className='text-sm text-gray-400 leading-relaxed'>
+                  <div key={item.q} className='p-5' style={tableCard}>
+                    <h3 className='font-semibold text-ink mb-2'>{item.q}</h3>
+                    <p className='text-sm text-mute leading-relaxed'>
                       {item.a}
                     </p>
                   </div>
@@ -401,10 +349,10 @@ export function PodklyuchenieDomenaISslPage() {
             </section>
           </article>
 
-          <div className='mt-12 pt-8 border-t border-white/10 flex flex-wrap gap-6'>
+          <div className='mt-12 pt-8 border-t border-line flex flex-wrap gap-6'>
             <Link
               href={ROUTES.home}
-              className='inline-flex items-center gap-2 text-sm text-gray-400 hover:text-gray-200 transition-colors'
+              className='inline-flex items-center gap-2 text-sm text-mute hover:text-ink transition-colors'
             >
               <svg width='16' height='16' viewBox='0 0 16 16' fill='none'>
                 <path
@@ -419,7 +367,7 @@ export function PodklyuchenieDomenaISslPage() {
             </Link>
             <Link
               href={BLOG_ROUTES.indeksaciyaSajta}
-              className='inline-flex items-center gap-2 text-sm text-gray-400 hover:text-gray-200 transition-colors'
+              className='inline-flex items-center gap-2 text-sm text-mute hover:text-ink transition-colors'
             >
               Читать: индексация сайта
               <svg width='16' height='16' viewBox='0 0 16 16' fill='none'>

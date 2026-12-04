@@ -1,5 +1,7 @@
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Geist, Geist_Mono, Oswald } from 'next/font/google'
 import Script from 'next/script'
+import Footer from '@/components/layout/Footer'
+import Header from '@/components/layout/Header'
 import { CookieBanner } from '@/components/legal/CookieBanner'
 import { GoogleAnalytics } from '@/components/legal/GoogleAnalytics'
 import './globals.css'
@@ -16,6 +18,13 @@ const geistMono = Geist_Mono({
   subsets: ['latin']
 })
 
+// Узкий акцидентный шрифт для крупных заголовков чёрно-белого дизайна
+const oswald = Oswald({
+  variable: '--font-oswald',
+  subsets: ['latin', 'cyrillic'],
+  weight: ['700']
+})
+
 const METRIKA_ID = 110092238
 
 export default function RootLayout({
@@ -26,7 +35,7 @@ export default function RootLayout({
   return (
     <html
       lang='ru'
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${oswald.variable} h-full antialiased`}
       // data-consent ставит инлайн-скрипт ниже до гидратации
       suppressHydrationWarning
     >
@@ -40,10 +49,12 @@ export default function RootLayout({
         <link rel='preconnect' href='https://mc.yandex.ru' />
       </head>
       <body
-        className='min-h-full flex flex-col bg-[#0a0a0a] text-[#f0f0f0]'
+        className='min-h-full flex flex-col bg-white text-ink'
         suppressHydrationWarning
       >
-        {children}
+        <Header />
+        <div className='flex-1'>{children}</div>
+        <Footer />
         {/* Яндекс.Метрика — afterInteractive, чтобы не блокировать рендер */}
         <Script id='yandex-metrika' strategy='afterInteractive'>{`
           (function(m,e,t,r,i,k,a){

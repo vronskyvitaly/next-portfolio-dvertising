@@ -3,23 +3,24 @@ import { siteConfig } from '@/config/site.config'
 export function LegalIndexHeader() {
   return (
     <header className='mb-12'>
-      <p className='text-xs uppercase tracking-[0.2em] text-gray-500 mb-3 font-mono'>
+      <p className='text-xs uppercase tracking-[0.2em] text-mute mb-3 font-mono'>
         Правовая информация
       </p>
-      <h1 className='text-3xl sm:text-4xl font-bold text-white mb-4'>
+      <h1 className='display text-[clamp(2.75rem,7vw,6rem)] leading-[1.02]! mb-6'>
         Юридические документы
       </h1>
-      <p className='text-gray-400'>
+      <p className='text-mute'>
         Документы сайта{' '}
         <a
           href={siteConfig.site.url}
           target='_blank'
           rel='noopener noreferrer'
-          className='text-gray-300 hover:text-white transition-colors underline underline-offset-2'
+          className='text-[#333] hover:text-ink transition-colors underline underline-offset-2'
         >
           {siteConfig.site.domain}
         </a>
-        , регулирующие обработку персональных данных и условия использования сайта.
+        , регулирующие обработку персональных данных и условия использования
+        сайта.
       </p>
     </header>
   )

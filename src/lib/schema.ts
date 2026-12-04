@@ -28,6 +28,7 @@ export function personNode(): Node {
     name: 'Виталий Вронский',
     jobTitle: 'Разработчик и специалист по автоматизации бизнеса',
     url: SITE_URL,
+    image: `${SITE_URL}/vitaly-vronsky.webp`,
     telephone: contacts.phone,
     email: contacts.email,
     sameAs: [contacts.telegram, contacts.portfolio],

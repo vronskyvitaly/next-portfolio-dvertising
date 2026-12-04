@@ -113,7 +113,7 @@ export interface Trend {
   price?: ReactNode
 }
 
-export const linkCls = 'text-rose-300 hover:text-rose-200 underline underline-offset-2'
+export const linkCls = 'text-ink hover:text-mute underline underline-offset-2'
 
 export const trends: Trend[] = [
   {

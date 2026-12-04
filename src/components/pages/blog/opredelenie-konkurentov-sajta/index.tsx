@@ -22,8 +22,8 @@ import {
 } from '@/common/data/pages/blog/opredelenie-konkurentov-sajta'
 
 const tableCard = {
-  border: '1px solid rgba(255,255,255,0.07)',
-  background: 'rgba(255,255,255,0.025)'
+  border: '1px solid #e5e5e5',
+  background: '#f5f5f5'
 }
 
 export function OpredelenieKonkurentovSajtaPage() {
@@ -39,28 +39,8 @@ export function OpredelenieKonkurentovSajtaPage() {
         type='application/ld+json'
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <main className='min-h-screen bg-[#0a0a0a] text-white'>
-        {/* Фон */}
-        <div
-          aria-hidden='true'
-          className='fixed inset-0 pointer-events-none'
-          style={{
-            backgroundImage:
-              'radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px)',
-            backgroundSize: '32px 32px'
-          }}
-        />
-        <div
-          aria-hidden='true'
-          className='fixed top-0 right-0 w-162.5 h-125 rounded-full pointer-events-none'
-          style={{
-            background:
-              'radial-gradient(circle, rgba(34,211,238,0.07) 0%, rgba(125,44,200,0.05) 50%, transparent 70%)',
-            filter: 'blur(80px)'
-          }}
-        />
-
-        <div className='relative z-10 max-w-3xl mx-auto px-6 py-16 sm:py-24'>
+      <main>
+        <div className='max-w-3xl mx-auto px-4 sm:px-6 py-12 sm:py-16'>
           <BlogBreadcrumbs path={URL_PATH} />
 
           {/* Шапка статьи */}
@@ -68,47 +48,37 @@ export function OpredelenieKonkurentovSajtaPage() {
             <div className='flex flex-wrap gap-2 mb-6'>
               <span
                 className='text-xs px-3 py-1 rounded-full'
-                style={{
-                  border: '1px solid rgba(34,211,238,0.35)',
-                  background: 'rgba(34,211,238,0.1)',
-                  color: '#22d3ee'
-                }}
+                style={{ background: '#f5f5f5', color: '#111' }}
               >
                 SEO и конкуренты
               </span>
-              <span className='text-xs px-3 py-1 rounded-full border border-white/10 text-gray-500'>
+              <span className='text-xs px-3 py-1 rounded-full border border-line text-mute'>
                 {publishedFormatted}
               </span>
-              <span className='text-xs px-3 py-1 rounded-full border border-white/10 text-gray-500'>
+              <span className='text-xs px-3 py-1 rounded-full border border-line text-mute'>
                 12 мин чтения
               </span>
             </div>
 
-            <h1 className='text-3xl sm:text-4xl md:text-5xl font-bold leading-tight tracking-tight mb-6'>
+            <h1 className='display text-[clamp(2.5rem,6vw,4.75rem)] leading-[1.02]! mb-8'>
               Определение основных конкурентов сайта:{' '}
-              <span
-                className='bg-clip-text text-transparent'
-                style={{
-                  backgroundImage:
-                    'linear-gradient(90deg, #22d3ee, #38bdf8, #818cf8)'
-                }}
-              >
+              <span className='text-outline'>
                 анализ поисковых запросов сайтов конкурентов
               </span>
             </h1>
 
-            <p className='text-lg text-gray-400 leading-relaxed'>
+            <p className='text-lg text-mute leading-relaxed'>
               Определение основных конкурентов сайта начинается не с вопроса
-              «кто продаёт то же, что и мы», а с поисковой выдачи. Разбираю,
-              как найти тех, кто реально забирает ваш трафик, и как провести
-              анализ поисковых запросов сайтов конкурентов, чтобы получить из
-              него план новых страниц.
+              «кто продаёт то же, что и мы», а с поисковой выдачи. Разбираю, как
+              найти тех, кто реально забирает ваш трафик, и как провести анализ
+              поисковых запросов сайтов конкурентов, чтобы получить из него план
+              новых страниц.
             </p>
           </header>
 
           <figure
-            className='mb-14 overflow-hidden rounded-2xl'
-            style={{ border: '1px solid rgba(255,255,255,0.07)' }}
+            className='mb-14 overflow-hidden'
+            style={{ border: '1px solid #e5e5e5' }}
           >
             <Image
               src={coverImage}
@@ -120,40 +90,39 @@ export function OpredelenieKonkurentovSajtaPage() {
             />
           </figure>
 
-          <article className='space-y-14 text-gray-300 leading-relaxed'>
+          <article className='space-y-14 text-[#333] leading-relaxed'>
             {/* Хук */}
             <section>
-              <h2 className='text-2xl font-bold text-white mb-4'>
+              <h2 className='text-2xl font-medium text-ink mb-4'>
                 В выдаче выше вас не тот, кого вы считали конкурентом
               </h2>
               <p className='mb-4'>
                 Типичная картина: владелец бизнеса называет трёх конкурентов,
-                которых знает по рынку. Открываем поиск по его главным
-                запросам, и в топ-10 там совсем другие сайты. Информационный
-                портал, региональный каталог, блог эксперта, сайт из смежной
-                ниши. С теми, кого он назвал, поиск вообще не пересекается.
+                которых знает по рынку. Открываем поиск по его главным запросам,
+                и в топ-10 там совсем другие сайты. Информационный портал,
+                региональный каталог, блог эксперта, сайт из смежной ниши. С
+                теми, кого он назвал, поиск вообще не пересекается.
               </p>
               <p className='mb-4'>
                 Если анализировать не тех, анализ ничего не даст. Вы будете
                 сравнивать себя с компаниями, которые к вашему поисковому
                 трафику не имеют отношения, и пропустите тех, кто его
-                действительно забирает. Поэтому любой аудит конкурентов сайта
-                я начинаю с определения того, кто они на самом деле.
+                действительно забирает. Поэтому любой аудит конкурентов сайта я
+                начинаю с определения того, кто они на самом деле.
               </p>
               <div
-                className='p-5 rounded-2xl'
+                className='p-5'
                 style={{
-                  background: 'rgba(34,211,238,0.08)',
-                  border: '1px solid rgba(34,211,238,0.2)'
+                  background: '#f5f5f5'
                 }}
               >
-                <p className='text-cyan-200 font-medium leading-relaxed'>
+                <p className='text-ink font-medium leading-relaxed'>
                   Эта статья о поисковой стороне: кого считать конкурентом и
                   какие запросы у него взять. Про UX, скорость, Core Web Vitals
                   и маркетинг конкурентов я писал отдельно, в разборе{' '}
                   <Link
                     href={BLOG_ROUTES.analizSajtovKonkurentov}
-                    className='text-cyan-100 hover:text-white underline underline-offset-2'
+                    className='text-ink hover:text-ink underline underline-offset-2'
                   >
                     «Анализ сайтов конкурентов: подходы и инструменты»
                   </Link>
@@ -164,7 +133,7 @@ export function OpredelenieKonkurentovSajtaPage() {
 
             {/* Поисковые vs бизнес */}
             <section>
-              <h2 className='text-2xl font-bold text-white mb-4'>
+              <h2 className='text-2xl font-medium text-ink mb-4'>
                 Поисковые конкуренты и бизнес-конкуренты: в чём разница
               </h2>
               <p className='mb-6'>
@@ -173,15 +142,9 @@ export function OpredelenieKonkurentovSajtaPage() {
               </p>
               <div className='space-y-4'>
                 {differences.map(item => (
-                  <div
-                    key={item.title}
-                    className='p-5 rounded-2xl'
-                    style={tableCard}
-                  >
-                    <p className='font-semibold text-white mb-2'>
-                      {item.title}
-                    </p>
-                    <p className='text-sm text-gray-400 leading-relaxed'>
+                  <div key={item.title} className='p-5' style={tableCard}>
+                    <p className='font-semibold text-ink mb-2'>{item.title}</p>
+                    <p className='text-sm text-mute leading-relaxed'>
                       {item.desc}
                     </p>
                   </div>
@@ -198,7 +161,7 @@ export function OpredelenieKonkurentovSajtaPage() {
 
             {/* Определение конкурентов */}
             <section>
-              <h2 className='text-2xl font-bold text-white mb-4'>
+              <h2 className='text-2xl font-medium text-ink mb-4'>
                 Как провести определение основных конкурентов сайта по выдаче
               </h2>
               <p className='mb-6'>
@@ -209,32 +172,32 @@ export function OpredelenieKonkurentovSajtaPage() {
                 {steps.map((item, i) => (
                   <div
                     key={item.title}
-                    className='flex gap-4 p-4 rounded-xl'
+                    className='flex gap-4 p-4'
                     style={tableCard}
                   >
                     <span
                       className='shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold'
                       style={{
-                        background: 'rgba(34,211,238,0.15)',
-                        color: '#22d3ee'
+                        background: '#f5f5f5',
+                        color: '#111'
                       }}
                     >
                       {i + 1}
                     </span>
                     <div>
-                      <p className='font-semibold text-white mb-0.5'>
+                      <p className='font-semibold text-ink mb-0.5'>
                         {item.title}
                       </p>
-                      <p className='text-sm text-gray-400'>{item.desc}</p>
+                      <p className='text-sm text-mute'>{item.desc}</p>
                     </div>
                   </div>
                 ))}
               </div>
 
-              <h3 className='text-xl font-semibold text-white mt-10 mb-3'>
+              <h3 className='text-xl font-semibold text-ink mt-10 mb-3'>
                 Пример таблицы пересечений
               </h3>
-              <p className='mb-4 text-sm text-gray-400'>
+              <p className='mb-4 text-sm text-mute'>
                 Таблица условная, домены вымышленные. Показывает принцип: в
                 строках ваши запросы, в столбцах домены из топ-10, «да» - домен
                 присутствует в выдаче.
@@ -245,33 +208,33 @@ export function OpredelenieKonkurentovSajtaPage() {
                     <tr
                       className='text-left'
                       style={{
-                        borderBottom: '1px solid rgba(255,255,255,0.08)'
+                        borderBottom: '1px solid #e5e5e5'
                       }}
                     >
-                      <th className='py-3 pr-4 text-gray-400 font-medium'>
+                      <th className='py-3 pr-4 text-mute font-medium'>
                         Запрос
                       </th>
                       {matrixHeads.map(head => (
                         <th
                           key={head}
-                          className='py-3 px-2 text-gray-400 font-medium whitespace-nowrap'
+                          className='py-3 px-2 text-mute font-medium whitespace-nowrap'
                         >
                           {head}
                         </th>
                       ))}
                     </tr>
                   </thead>
-                  <tbody className='divide-y divide-white/5'>
+                  <tbody className='divide-y divide-line'>
                     {matrixRows.map(row => (
                       <tr key={row.query}>
-                        <td className='py-3 pr-4 text-white align-top'>
+                        <td className='py-3 pr-4 text-ink align-top'>
                           {row.query}
                         </td>
                         {row.marks.map((mark, i) => (
                           <td
                             key={matrixHeads[i]}
                             className={`py-3 px-2 align-top ${
-                              mark === 'да' ? 'text-cyan-300' : 'text-gray-600'
+                              mark === 'да' ? 'text-ink' : 'text-mute'
                             }`}
                           >
                             {mark}
@@ -291,7 +254,7 @@ export function OpredelenieKonkurentovSajtaPage() {
 
             {/* Отсев */}
             <section>
-              <h2 className='text-2xl font-bold text-white mb-4'>
+              <h2 className='text-2xl font-medium text-ink mb-4'>
                 Кого убрать из списка до анализа
               </h2>
               <p className='mb-6'>
@@ -302,16 +265,11 @@ export function OpredelenieKonkurentovSajtaPage() {
                 {filterOut.map(item => (
                   <div
                     key={item.title}
-                    className='p-5 rounded-2xl'
-                    style={{
-                      border: '1px solid rgba(255,100,100,0.15)',
-                      background: 'rgba(255,100,100,0.04)'
-                    }}
+                    className='p-5'
+                    style={{ background: '#f5f5f5' }}
                   >
-                    <p className='font-semibold text-white mb-2'>
-                      {item.title}
-                    </p>
-                    <p className='text-sm text-gray-400 leading-relaxed'>
+                    <p className='font-semibold text-ink mb-2'>{item.title}</p>
+                    <p className='text-sm text-mute leading-relaxed'>
                       {item.desc}
                     </p>
                   </div>
@@ -320,34 +278,28 @@ export function OpredelenieKonkurentovSajtaPage() {
               <p className='mt-6'>
                 Региону стоит уделить отдельное внимание. Выдача по одному и
                 тому же запросу в разных городах отличается, и список
-                конкурентов для вашей аудитории может не совпадать с тем, что
-                вы видите из своего офиса. Задавайте нужный регион в Яндексе и
+                конкурентов для вашей аудитории может не совпадать с тем, что вы
+                видите из своего офиса. Задавайте нужный регион в Яндексе и
                 Google явно.
               </p>
             </section>
 
             {/* Сервисы */}
             <section>
-              <h2 className='text-2xl font-bold text-white mb-4'>
+              <h2 className='text-2xl font-medium text-ink mb-4'>
                 Сервисы, которые ускоряют поиск конкурентов
               </h2>
               <p className='mb-6'>
-                Когда ниша большая, ручной разбор выдачи занимает много
-                времени. Тогда помогают сервисы, которые находят конкурентов по
+                Когда ниша большая, ручной разбор выдачи занимает много времени.
+                Тогда помогают сервисы, которые находят конкурентов по
                 пересечению запросов сами. Цены и тарифы у них меняются, поэтому
                 проверяйте актуальные условия на сайтах:
               </p>
               <div className='space-y-4'>
                 {tools.map(item => (
-                  <div
-                    key={item.name}
-                    className='p-5 rounded-2xl'
-                    style={tableCard}
-                  >
-                    <p className='font-semibold text-white mb-2'>
-                      {item.name}
-                    </p>
-                    <p className='text-sm text-gray-400 leading-relaxed'>
+                  <div key={item.name} className='p-5' style={tableCard}>
+                    <p className='font-semibold text-ink mb-2'>{item.name}</p>
+                    <p className='text-sm text-mute leading-relaxed'>
                       {item.desc}
                     </p>
                   </div>
@@ -355,37 +307,36 @@ export function OpredelenieKonkurentovSajtaPage() {
               </div>
               <p className='mt-6'>
                 Совет из практики: не доверяйте автоматическому списку
-                конкурентов вслепую. Сервис покажет домены с пересечением, но
-                не отличит агрегатор от прямого соперника. Финальный отбор
-                всё равно делается руками.
+                конкурентов вслепую. Сервис покажет домены с пересечением, но не
+                отличит агрегатор от прямого соперника. Финальный отбор всё
+                равно делается руками.
               </p>
             </section>
 
             {/* Inline CTA 1 */}
             <div
-              className='flex flex-col sm:flex-row items-start sm:items-center gap-4 p-5 rounded-2xl'
+              className='flex flex-col sm:flex-row items-start sm:items-center gap-4 p-5'
               style={{
-                background: 'rgba(34,211,238,0.07)',
-                border: '1px solid rgba(34,211,238,0.2)'
+                background: '#f5f5f5'
               }}
             >
               <div className='flex-1'>
-                <p className='font-semibold text-white mb-1'>
+                <p className='font-semibold text-ink mb-1'>
                   Не хотите разбирать выдачу самостоятельно?
                 </p>
-                <p className='text-sm text-gray-400'>
+                <p className='text-sm text-mute'>
                   Могу собрать таблицу пересечений для вашей ниши и показать,
-                  кто реально конкурирует с вами в поиске. Напишите в
-                  Telegram, расскажите про сайт и регион.
+                  кто реально конкурирует с вами в поиске. Напишите в Telegram,
+                  расскажите про сайт и регион.
                 </p>
               </div>
               <a
                 href='https://t.me/vitalyvronsky'
                 target='_blank'
                 rel='noopener noreferrer'
-                className='shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white transition-all hover:scale-105 whitespace-nowrap'
+                className='shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white transition-all whitespace-nowrap'
                 style={{
-                  background: 'linear-gradient(135deg, #22d3ee, #7d2cc8)'
+                  background: '#111'
                 }}
               >
                 Написать →
@@ -394,36 +345,36 @@ export function OpredelenieKonkurentovSajtaPage() {
 
             {/* Анализ запросов */}
             <section>
-              <h2 className='text-2xl font-bold text-white mb-4'>
+              <h2 className='text-2xl font-medium text-ink mb-4'>
                 Анализ поисковых запросов сайтов конкурентов: пошагово
               </h2>
               <p className='mb-6'>
                 Когда основные конкуренты определены, можно переходить к их
-                запросам. Здесь задача не скопировать чужую семантику, а найти
-                в ней то, чего не хватает вашему сайту. Это и называют
+                запросам. Здесь задача не скопировать чужую семантику, а найти в
+                ней то, чего не хватает вашему сайту. Это и называют
                 gap-анализом:
               </p>
               <div className='space-y-3'>
                 {gapSteps.map((item, i) => (
                   <div
                     key={item.title}
-                    className='flex gap-4 p-4 rounded-xl'
+                    className='flex gap-4 p-4'
                     style={tableCard}
                   >
                     <span
                       className='shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold'
                       style={{
-                        background: 'rgba(34,211,238,0.15)',
-                        color: '#22d3ee'
+                        background: '#f5f5f5',
+                        color: '#111'
                       }}
                     >
                       {i + 1}
                     </span>
                     <div>
-                      <p className='font-semibold text-white mb-0.5'>
+                      <p className='font-semibold text-ink mb-0.5'>
                         {item.title}
                       </p>
-                      <p className='text-sm text-gray-400'>{item.desc}</p>
+                      <p className='text-sm text-mute'>{item.desc}</p>
                     </div>
                   </div>
                 ))}
@@ -432,29 +383,23 @@ export function OpredelenieKonkurentovSajtaPage() {
 
             {/* Структура сайта конкурента */}
             <section>
-              <h2 className='text-2xl font-bold text-white mb-4'>
+              <h2 className='text-2xl font-medium text-ink mb-4'>
                 Структура сайта конкурента: sitemap, страницы и метатеги
               </h2>
               <p className='mb-6'>
                 Выгрузка запросов показывает, что находят люди. Структура сайта
-                показывает, как конкурент на это отвечает. Это дополняет
-                цифры и подсказывает, какими страницами закрывать найденные
-                пробелы:
+                показывает, как конкурент на это отвечает. Это дополняет цифры и
+                подсказывает, какими страницами закрывать найденные пробелы:
               </p>
               <div className='space-y-4'>
                 {structureChecks.map(item => (
                   <div
                     key={item.title}
-                    className='p-5 rounded-2xl'
-                    style={{
-                      border: '1px solid rgba(34,211,238,0.15)',
-                      background: 'rgba(34,211,238,0.04)'
-                    }}
+                    className='p-5'
+                    style={{ background: '#f5f5f5' }}
                   >
-                    <p className='font-semibold text-white mb-2'>
-                      {item.title}
-                    </p>
-                    <p className='text-sm text-gray-400 leading-relaxed'>
+                    <p className='font-semibold text-ink mb-2'>{item.title}</p>
+                    <p className='text-sm text-mute leading-relaxed'>
                       {item.desc}
                     </p>
                   </div>
@@ -464,26 +409,20 @@ export function OpredelenieKonkurentovSajtaPage() {
 
             {/* Намерение */}
             <section>
-              <h2 className='text-2xl font-bold text-white mb-4'>
+              <h2 className='text-2xl font-medium text-ink mb-4'>
                 Коммерческие и информационные запросы: разделяйте сразу
               </h2>
               <p className='mb-6'>
-                Выгрузка конкурента смешивает все типы запросов в одной
-                таблице. Если не разделить их в самом начале, вы получите
-                список из сотен фраз, где непонятно, что с чем делать. Я
-                размечаю каждую фразу по намерению пользователя:
+                Выгрузка конкурента смешивает все типы запросов в одной таблице.
+                Если не разделить их в самом начале, вы получите список из сотен
+                фраз, где непонятно, что с чем делать. Я размечаю каждую фразу
+                по намерению пользователя:
               </p>
               <div className='space-y-4'>
                 {intentTypes.map(item => (
-                  <div
-                    key={item.title}
-                    className='p-5 rounded-2xl'
-                    style={tableCard}
-                  >
-                    <p className='font-semibold text-white mb-2'>
-                      {item.title}
-                    </p>
-                    <p className='text-sm text-gray-400 leading-relaxed'>
+                  <div key={item.title} className='p-5' style={tableCard}>
+                    <p className='font-semibold text-ink mb-2'>{item.title}</p>
+                    <p className='text-sm text-mute leading-relaxed'>
                       {item.desc}
                     </p>
                   </div>
@@ -495,37 +434,37 @@ export function OpredelenieKonkurentovSajtaPage() {
                 материале{' '}
                 <Link
                   href={BLOG_ROUTES.zachemBiznesuSajt}
-                  className='text-cyan-300 hover:text-cyan-200 underline underline-offset-2'
+                  className='text-ink hover:text-mute underline underline-offset-2'
                 >
                   «Зачем бизнесу нужен сайт»
                 </Link>
-                : информационные статьи приводят людей, а коммерческие
-                страницы превращают их в заявки.
+                : информационные статьи приводят людей, а коммерческие страницы
+                превращают их в заявки.
               </p>
             </section>
 
             {/* Но есть нюанс */}
             <section>
-              <h2 className='text-2xl font-bold text-white mb-4'>
+              <h2 className='text-2xl font-medium text-ink mb-4'>
                 Но есть нюанс: данные конкурентов не всегда то, чем кажутся
               </h2>
               <p className='mb-4'>
                 Выгрузка показывает, по каким запросам у конкурента есть
                 позиции. Она не показывает, приносят ли эти запросы деньги. У
-                сильного домена в списке может быть множество фраз, которые
-                ему достались за счёт возраста и ссылочной массы, а не за счёт
-                качества страницы. Ваш новый сайт эти позиции в ближайшее
-                время не повторит, и ориентироваться на них слепо нельзя.
+                сильного домена в списке может быть множество фраз, которые ему
+                достались за счёт возраста и ссылочной массы, а не за счёт
+                качества страницы. Ваш новый сайт эти позиции в ближайшее время
+                не повторит, и ориентироваться на них слепо нельзя.
               </p>
               <p className='mb-4'>
                 Вторая сложность - оценки частоты и трафика. Это приближения, и
-                у разных сервисов они расходятся. Относитесь к ним как к
-                шкале для сравнения запросов друг с другом, а не как к
-                обещанному числу клиентов.
+                у разных сервисов они расходятся. Относитесь к ним как к шкале
+                для сравнения запросов друг с другом, а не как к обещанному
+                числу клиентов.
               </p>
               <p>
-                Третья - стратегия самого конкурента. Если страница услуги
-                стоит в топе по запросу, это не значит, что она там по заслугам
+                Третья - стратегия самого конкурента. Если страница услуги стоит
+                в топе по запросу, это не значит, что она там по заслугам
                 контента. Возможно, на неё ведут сотни внутренних ссылок или
                 сильные внешние. Это видно только при разборе страницы целиком,
                 и этот этап как раз проще доверить специалисту.
@@ -534,7 +473,7 @@ export function OpredelenieKonkurentovSajtaPage() {
 
             {/* План */}
             <section>
-              <h2 className='text-2xl font-bold text-white mb-4'>
+              <h2 className='text-2xl font-medium text-ink mb-4'>
                 Как превратить анализ в план: приоритизация и страницы
               </h2>
               <p className='mb-6'>
@@ -547,17 +486,17 @@ export function OpredelenieKonkurentovSajtaPage() {
                     <span
                       className='mt-0.5 shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold'
                       style={{
-                        background: 'rgba(34,211,238,0.15)',
-                        color: '#22d3ee'
+                        background: '#f5f5f5',
+                        color: '#111'
                       }}
                     >
                       {i + 1}
                     </span>
-                    <span className='text-sm text-gray-300'>{rule}</span>
+                    <span className='text-sm text-[#333]'>{rule}</span>
                   </div>
                 ))}
               </div>
-              <h3 className='text-xl font-semibold text-white mb-3'>
+              <h3 className='text-xl font-semibold text-ink mb-3'>
                 Пример плана страниц
               </h3>
               <div className='overflow-x-auto'>
@@ -566,30 +505,28 @@ export function OpredelenieKonkurentovSajtaPage() {
                     <tr
                       className='text-left'
                       style={{
-                        borderBottom: '1px solid rgba(255,255,255,0.08)'
+                        borderBottom: '1px solid #e5e5e5'
                       }}
                     >
-                      <th className='py-3 pr-4 text-gray-400 font-medium'>
+                      <th className='py-3 pr-4 text-mute font-medium'>
                         Тип запроса
                       </th>
-                      <th className='py-3 pr-4 text-gray-400 font-medium'>
+                      <th className='py-3 pr-4 text-mute font-medium'>
                         Что делаем
                       </th>
-                      <th className='py-3 text-gray-400 font-medium'>
-                        Приоритет
-                      </th>
+                      <th className='py-3 text-mute font-medium'>Приоритет</th>
                     </tr>
                   </thead>
-                  <tbody className='divide-y divide-white/5'>
+                  <tbody className='divide-y divide-line'>
                     {planRows.map(row => (
                       <tr key={row.query}>
-                        <td className='py-4 pr-4 text-white align-top'>
+                        <td className='py-4 pr-4 text-ink align-top'>
                           {row.query}
                         </td>
-                        <td className='py-4 pr-4 text-gray-300 align-top'>
+                        <td className='py-4 pr-4 text-[#333] align-top'>
                           {row.action}
                         </td>
-                        <td className='py-4 text-gray-300 align-top whitespace-nowrap'>
+                        <td className='py-4 text-[#333] align-top whitespace-nowrap'>
                           {row.priority}
                         </td>
                       </tr>
@@ -599,14 +536,14 @@ export function OpredelenieKonkurentovSajtaPage() {
               </div>
               <p className='mt-6'>
                 Дальше начинается реализация, и именно здесь анализ чаще всего
-                разбивается о технику. Новые страницы нужно встроить в
-                структуру сайта, настроить заголовки, метатеги и микроразметку,
-                сделать так, чтобы они быстро грузились. Если сайт собран на
-                конструкторе, часть этого сделать не получится. Подробнее о
-                том, какие бывают сайты и что в них входит, я рассказываю в{' '}
+                разбивается о технику. Новые страницы нужно встроить в структуру
+                сайта, настроить заголовки, метатеги и микроразметку, сделать
+                так, чтобы они быстро грузились. Если сайт собран на
+                конструкторе, часть этого сделать не получится. Подробнее о том,
+                какие бывают сайты и что в них входит, я рассказываю в{' '}
                 <Link
                   href={ROUTES.services}
-                  className='text-cyan-300 hover:text-cyan-200 underline underline-offset-2'
+                  className='text-ink hover:text-mute underline underline-offset-2'
                 >
                   разделе про создание сайтов
                 </Link>
@@ -616,23 +553,18 @@ export function OpredelenieKonkurentovSajtaPage() {
 
             {/* Ошибки */}
             <section>
-              <h2 className='text-2xl font-bold text-white mb-6'>
+              <h2 className='text-2xl font-medium text-ink mb-6'>
                 Типичные ошибки при анализе конкурентов
               </h2>
               <div className='space-y-4'>
                 {mistakes.map(item => (
                   <div
                     key={item.title}
-                    className='p-5 rounded-2xl'
-                    style={{
-                      border: '1px solid rgba(255,100,100,0.15)',
-                      background: 'rgba(255,100,100,0.04)'
-                    }}
+                    className='p-5'
+                    style={{ background: '#f5f5f5' }}
                   >
-                    <p className='font-semibold text-white mb-2'>
-                      {item.title}
-                    </p>
-                    <p className='text-sm text-gray-400 leading-relaxed'>
+                    <p className='font-semibold text-ink mb-2'>{item.title}</p>
+                    <p className='text-sm text-mute leading-relaxed'>
                       {item.desc}
                     </p>
                   </div>
@@ -642,17 +574,16 @@ export function OpredelenieKonkurentovSajtaPage() {
 
             {/* Inline CTA 2 */}
             <div
-              className='flex flex-col sm:flex-row items-start sm:items-center gap-4 p-5 rounded-2xl'
+              className='flex flex-col sm:flex-row items-start sm:items-center gap-4 p-5'
               style={{
-                background: 'rgba(34,211,238,0.07)',
-                border: '1px solid rgba(34,211,238,0.2)'
+                background: '#f5f5f5'
               }}
             >
               <div className='flex-1'>
-                <p className='font-semibold text-white mb-1'>
+                <p className='font-semibold text-ink mb-1'>
                   План готов, а страницы создавать некому?
                 </p>
-                <p className='text-sm text-gray-400'>
+                <p className='text-sm text-mute'>
                   Беру ограниченное число проектов в месяц, чтобы вести каждый
                   без спешки: структура под запросы, быстрые страницы,
                   корректная разметка. Опишите задачу в брифе.
@@ -660,9 +591,9 @@ export function OpredelenieKonkurentovSajtaPage() {
               </div>
               <Link
                 href={ROUTES.brief}
-                className='shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white transition-all hover:scale-105 whitespace-nowrap'
+                className='shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white transition-all whitespace-nowrap'
                 style={{
-                  background: 'linear-gradient(135deg, #22d3ee, #7d2cc8)'
+                  background: '#111'
                 }}
               >
                 Заполнить бриф →
@@ -671,16 +602,16 @@ export function OpredelenieKonkurentovSajtaPage() {
 
             {/* Чек-лист */}
             <section>
-              <h2 className='text-2xl font-bold text-white mb-4'>
+              <h2 className='text-2xl font-medium text-ink mb-4'>
                 Чек-лист: конкуренты и их запросы за один заход
               </h2>
               <div className='space-y-3'>
                 {checklist.map(item => (
                   <div key={item} className='flex items-start gap-3'>
-                    <span className='mt-1 shrink-0 w-5 h-5 rounded-md border border-cyan-400/40 flex items-center justify-center text-xs text-cyan-300'>
+                    <span className='mt-1 shrink-0 w-5 h-5 rounded-md border border-line flex items-center justify-center text-xs text-ink'>
                       ✓
                     </span>
-                    <span className='text-sm text-gray-300'>{item}</span>
+                    <span className='text-sm text-[#333]'>{item}</span>
                   </div>
                 ))}
               </div>
@@ -688,18 +619,14 @@ export function OpredelenieKonkurentovSajtaPage() {
 
             {/* FAQ */}
             <section>
-              <h2 className='text-2xl font-bold text-white mb-6'>
+              <h2 className='text-2xl font-medium text-ink mb-6'>
                 Частые вопросы о поисковых конкурентах
               </h2>
               <div className='space-y-4'>
                 {faq.map(item => (
-                  <div
-                    key={item.q}
-                    className='p-5 rounded-2xl'
-                    style={tableCard}
-                  >
-                    <h3 className='font-semibold text-white mb-2'>{item.q}</h3>
-                    <p className='text-sm text-gray-400 leading-relaxed'>
+                  <div key={item.q} className='p-5' style={tableCard}>
+                    <h3 className='font-semibold text-ink mb-2'>{item.q}</h3>
+                    <p className='text-sm text-mute leading-relaxed'>
                       {item.a}
                     </p>
                   </div>
@@ -710,24 +637,23 @@ export function OpredelenieKonkurentovSajtaPage() {
 
           {/* Итог */}
           <div
-            className='mt-14 p-6 rounded-2xl'
+            className='mt-14 p-6'
             style={{
-              background: 'rgba(255,255,255,0.025)',
-              border: '1px solid rgba(255,255,255,0.07)'
+              background: '#f5f5f5'
             }}
           >
-            <h2 className='text-xl font-bold text-white mb-3'>Итог</h2>
-            <p className='text-gray-400 leading-relaxed text-sm'>
-              Определение основных конкурентов сайта делается по выдаче, а не
-              по памяти: 10-20 запросов, две поисковые системы, таблица
-              пересечений и отсев агрегаторов. Дальше идёт анализ поисковых
-              запросов сайтов конкурентов: выгрузка, gap-анализ, проверка
-              частотности в Вордстате и изучение структуры. Результат - не
-              отчёт, а план страниц с приоритетами. А для оценки скорости,
-              удобства и технической части переходите к статье про{' '}
+            <h2 className='text-xl font-bold text-ink mb-3'>Итог</h2>
+            <p className='text-mute leading-relaxed text-sm'>
+              Определение основных конкурентов сайта делается по выдаче, а не по
+              памяти: 10-20 запросов, две поисковые системы, таблица пересечений
+              и отсев агрегаторов. Дальше идёт анализ поисковых запросов сайтов
+              конкурентов: выгрузка, gap-анализ, проверка частотности в
+              Вордстате и изучение структуры. Результат - не отчёт, а план
+              страниц с приоритетами. А для оценки скорости, удобства и
+              технической части переходите к статье про{' '}
               <Link
                 href={BLOG_ROUTES.analizSajtovKonkurentov}
-                className='text-cyan-300 hover:text-cyan-200 underline underline-offset-2'
+                className='text-ink hover:text-mute underline underline-offset-2'
               >
                 анализ сайтов конкурентов
               </Link>
@@ -737,17 +663,15 @@ export function OpredelenieKonkurentovSajtaPage() {
 
           {/* CTA */}
           <div
-            className='mt-10 p-8 sm:p-10 rounded-3xl text-center'
+            className='mt-10 p-8 sm:p-10 text-center'
             style={{
-              background:
-                'linear-gradient(135deg, rgba(34,211,238,0.12), rgba(125,44,200,0.12))',
-              border: '1px solid rgba(34,211,238,0.25)'
+              background: '#f5f5f5'
             }}
           >
-            <h2 className='text-2xl font-bold text-white mb-3'>
+            <h2 className='text-2xl font-medium text-ink mb-3'>
               Нужен сайт, который отвечает на запросы клиентов?
             </h2>
-            <p className='text-gray-400 mb-8 max-w-md mx-auto'>
+            <p className='text-mute mb-8 max-w-md mx-auto'>
               Разрабатываю сайты на Next.js под реальную семантику ниши:
               структура страниц, скорость и разметка закладываются сразу, а не
               переделываются после аудита. Работаю удалённо с клиентами из
@@ -758,17 +682,16 @@ export function OpredelenieKonkurentovSajtaPage() {
                 href='https://t.me/vitalyvronsky'
                 target='_blank'
                 rel='noopener noreferrer'
-                className='inline-flex items-center gap-2 px-8 py-4 rounded-full font-semibold text-white transition-all hover:scale-105'
+                className='inline-flex items-center gap-2 px-8 py-4 rounded-full font-semibold text-white transition-all'
                 style={{
-                  background: 'linear-gradient(135deg, #22d3ee, #7d2cc8)',
-                  boxShadow: '0 0 32px rgba(34,211,238,0.35)'
+                  background: '#111'
                 }}
               >
                 Написать в Telegram →
               </a>
               <Link
                 href={ROUTES.services}
-                className='inline-flex items-center gap-2 px-8 py-4 rounded-full font-semibold text-white border border-white/15 transition-all hover:bg-white/5'
+                className='inline-flex items-center gap-2 px-8 py-4 rounded-full font-semibold text-ink border border-line transition-all hover:bg-soft'
               >
                 Создание сайтов под ключ
               </Link>
@@ -776,10 +699,10 @@ export function OpredelenieKonkurentovSajtaPage() {
           </div>
 
           {/* Нижняя навигация */}
-          <div className='mt-12 pt-8 border-t border-white/8 flex flex-wrap gap-6'>
+          <div className='mt-12 pt-8 border-t border-line flex flex-wrap gap-6'>
             <Link
               href={ROUTES.home}
-              className='inline-flex items-center gap-2 text-sm text-gray-500 hover:text-gray-300 transition-colors'
+              className='inline-flex items-center gap-2 text-sm text-mute hover:text-ink transition-colors'
             >
               <svg width='16' height='16' viewBox='0 0 16 16' fill='none'>
                 <path
@@ -794,7 +717,7 @@ export function OpredelenieKonkurentovSajtaPage() {
             </Link>
             <Link
               href={BLOG_ROUTES.analizSajtovKonkurentov}
-              className='inline-flex items-center gap-2 text-sm text-gray-500 hover:text-gray-300 transition-colors'
+              className='inline-flex items-center gap-2 text-sm text-mute hover:text-ink transition-colors'
             >
               Читать: анализ сайтов конкурентов
               <svg width='16' height='16' viewBox='0 0 16 16' fill='none'>
