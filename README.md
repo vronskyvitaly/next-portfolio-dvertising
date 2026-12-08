@@ -7,8 +7,8 @@
 
 <table>
   <tr>
-    <td width="60%"><img src=".github/images/preview-desktop.png" alt="Главная страница на ноутбуке" /></td>
-    <td width="40%"><img src=".github/images/preview-mobile.png" alt="Главная страница на смартфоне" /></td>
+    <td width="60%"><img src=".github/images/preview-desktop.webp" alt="Главная страница на десктопе" /></td>
+    <td width="40%"><img src=".github/images/preview-mobile.webp" alt="Главная страница на смартфоне" /></td>
   </tr>
   <tr>
     <td align="center">Десктоп</td>
@@ -26,7 +26,7 @@
 | UI | React 19 + React Compiler |
 | Стили | Tailwind CSS v4 |
 | Язык | TypeScript (strict) |
-| Шрифт | Geist Sans / Geist Mono |
+| Шрифты | Oswald (заголовки), Geist Sans / Geist Mono |
 
 ---
 
@@ -40,6 +40,7 @@ src/
 │   ├── page.tsx             # / → components/pages/home
 │   ├── blog/                # /blog и /blog/<slug>
 │   ├── brief/               # /brief
+│   ├── ceny/                # /ceny — полный прайс
 │   ├── legal/               # /legal и /legal/[slug]
 │   ├── sozdanie-saytov/     # /sozdanie-saytov и /sozdanie-saytov/[slug]
 │   ├── api/                 # API-роуты
@@ -118,11 +119,10 @@ Lighthouse, главная страница [vitalyvronsky.ru](https://vitalyvro
 
 ## Дизайн
 
-- **Тёмная тема** — единственная, без переключателя
-- **Акцентные цвета** — фиолетовый `#7d2cc8`, синий `#0070f3`, голубой `#00d4ff`
-- **Анимации** — чистый CSS (`@keyframes`), без Framer Motion
-- **Типографика** — Geist Sans (кириллический subset подключён)
-- **Фото** — не добавлены, зарезервированы для последующего добавления
+- **Чёрно-белая палитра** — `#111` и белый, акцентов цветом нет; серые `#6b6b6b`, `#f5f5f5`, `#e5e5e5`
+- **Заголовки** — Oswald капсом, крупные строки и контурный текст; текст — Geist Sans (кириллица)
+- **Анимации** — чистый CSS (`@keyframes`): появление строк заголовка, бегущая строка услуг, робот Android на первом экране; при `prefers-reduced-motion` отключаются
+- **Превью ссылок** — чёрно-белые OG-картинки (`opengraph-image.tsx`, шаблон в `src/common/helpers/og.tsx`)
 
 ---
 
