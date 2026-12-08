@@ -1,12 +1,17 @@
 import Link from 'next/link'
+import ArticleSummary from '@/components/sections/shared/ArticleSummary'
+import ArticlePrices from '@/components/sections/shared/ArticlePrices'
 import BlogBreadcrumbs from '@/components/ui/BlogBreadcrumbs'
 import { BLOG_ROUTES, ROUTES, SERVICE_ROUTES } from '@/config/routes'
-import { PUBLISHED, URL_PATH } from './constants'
+import { PUBLISHED, URL_PATH, MODIFIED } from './constants'
 import {
   jsonLd,
   methods,
   startSteps,
-  faq
+  faq,
+  summary,
+  priceServices,
+  articleOffer
 } from '@/common/data/pages/blog/bitrix24-i-claude-avtomatizaciya-crm'
 
 export function Bitrix24IClaudeAvtomatizaciyaCrmPage() {
@@ -54,6 +59,8 @@ export function Bitrix24IClaudeAvtomatizaciyaCrmPage() {
               и генерации внутренних интерфейсов через Claude Design.
             </p>
           </header>
+
+          <ArticleSummary points={summary} modified={MODIFIED} />
 
           {/* Тело статьи */}
           <article className='space-y-14 text-[#333] leading-relaxed'>
@@ -359,6 +366,8 @@ export function Bitrix24IClaudeAvtomatizaciyaCrmPage() {
                 ))}
               </div>
             </section>
+
+            <ArticlePrices services={priceServices} offer={articleOffer} />
 
             {/* FAQ */}
             <section>

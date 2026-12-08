@@ -1,8 +1,16 @@
 import Link from 'next/link'
+import ArticleSummary from '@/components/sections/shared/ArticleSummary'
+import ArticlePrices from '@/components/sections/shared/ArticlePrices'
 import BlogBreadcrumbs from '@/components/ui/BlogBreadcrumbs'
 import { BLOG_ROUTES, ROUTES } from '@/config/routes'
-import { PUBLISHED, URL_PATH } from './constants'
-import { jsonLd, faq } from '@/common/data/pages/blog/kak-ustanovit-claude-code'
+import { PUBLISHED, URL_PATH, MODIFIED } from './constants'
+import {
+  jsonLd,
+  faq,
+  summary,
+  priceServices,
+  articleOffer
+} from '@/common/data/pages/blog/kak-ustanovit-claude-code'
 
 export function KakUstanovitClaudeCodePage() {
   const publishedFormatted = new Date(PUBLISHED).toLocaleDateString('ru-RU', {
@@ -49,6 +57,8 @@ export function KakUstanovitClaudeCodePage() {
               результат.
             </p>
           </header>
+
+          <ArticleSummary points={summary} modified={MODIFIED} />
 
           <article className='space-y-14 text-[#333] leading-relaxed'>
             {/* Что это такое */}
@@ -389,6 +399,8 @@ export function KakUstanovitClaudeCodePage() {
                 ))}
               </div>
             </section>
+
+            <ArticlePrices services={priceServices} offer={articleOffer} />
 
             {/* FAQ */}
             <section>

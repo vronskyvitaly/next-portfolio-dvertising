@@ -1,9 +1,17 @@
 import Image from 'next/image'
+import ArticleSummary from '@/components/sections/shared/ArticleSummary'
+import ArticlePrices from '@/components/sections/shared/ArticlePrices'
 import Link from 'next/link'
 import BlogBreadcrumbs from '@/components/ui/BlogBreadcrumbs'
 import { formatPrice } from '@/config/services'
 import { BLOG_ROUTES, ROUTES, SERVICE_ROUTES } from '@/config/routes'
-import { PUBLISHED, URL_PATH, COVER_ALT, coverImage } from './constants'
+import {
+  PUBLISHED,
+  URL_PATH,
+  COVER_ALT,
+  coverImage,
+  MODIFIED
+} from './constants'
 import {
   jsonLd,
   linkCls,
@@ -12,7 +20,10 @@ import {
   lending,
   corporate,
   shop,
-  faq
+  faq,
+  summary,
+  priceServices,
+  articleOffer
 } from '@/common/data/pages/blog/ii-dlya-sozdaniya-sajta-besplatno'
 
 const tableCard = {
@@ -86,6 +97,8 @@ export function IiDlyaSozdaniyaSajtaBesplatnoPage() {
               взять картинки и что настроить, чтобы сайт приводил клиентов.
             </p>
           </header>
+
+          <ArticleSummary points={summary} modified={MODIFIED} />
 
           <figure
             className='mb-14 overflow-hidden'
@@ -360,6 +373,8 @@ export function IiDlyaSozdaniyaSajtaBesplatnoPage() {
                 <TelegramButton label='Записаться на консультацию →' />
               </div>
             </section>
+
+            <ArticlePrices services={priceServices} offer={articleOffer} />
 
             <section>
               <h2 className='text-2xl font-medium text-ink mb-6'>

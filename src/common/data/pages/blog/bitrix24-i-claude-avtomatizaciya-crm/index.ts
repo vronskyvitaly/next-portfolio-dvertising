@@ -1,5 +1,6 @@
 import {
   PUBLISHED,
+  MODIFIED,
   FULL_URL
 } from '@/components/pages/blog/bitrix24-i-claude-avtomatizaciya-crm/constants'
 import { SITE_URL } from '@/config/contacts'
@@ -22,7 +23,7 @@ export const jsonLd = {
     url: SITE_URL
   },
   datePublished: PUBLISHED,
-  dateModified: PUBLISHED,
+  dateModified: MODIFIED,
   url: FULL_URL,
   mainEntityOfPage: { '@type': 'WebPage', '@id': FULL_URL },
   inLanguage: 'ru',
@@ -90,3 +91,24 @@ export const startSteps = [
     desc: 'Один процесс, один инструмент, одна команда. Неделя достаточно, чтобы увидеть реальный эффект — сколько времени освободилось, какие ошибки ушли. После этого масштабировать проще и осознаннее.'
   }
 ]
+
+/** Блок «Коротко» под шапкой: прямой ответ для читателя и ИИ-ответов поиска */
+export const summary = [
+  'Claude подключается к Bitrix24 тремя способами: MCP-сервер за 10 минут без кода, свои интеграции через Claude Code и REST API, и внутренние интерфейсы через Claude Design.',
+  'После подключения менеджер пишет или диктует задачу — «создай сделку на 200 000 ₽ для ООО Альфа» — и Claude сразу выполняет её в CRM.',
+  'Типовые сценарии: заявка с сайта становится лидом, Telegram-бот создаёт сделку, воронка каждый день выгружается в Google Sheets.',
+  'Интеграция CRM — от 15 000 ₽, ИИ-агент, который сам разбирает заявки в Битрикс24, — от 80 000 ₽.'
+]
+
+/** Услуги для таблицы цен (названия как в прайсе /ceny) и предложение перед FAQ */
+export const priceServices = [
+  'Интеграция CRM',
+  'ИИ-агент с интеграцией в CRM',
+  'Автоматизация бизнеса',
+  'Обучение работе в Битрикс24'
+]
+
+export const articleOffer = {
+  title: 'Бесплатный разбор вашей CRM',
+  text: 'Покажите, как сейчас работает ваш Битрикс24. За 30 минут найду процессы, которые можно отдать Claude, и скажу, какой способ подключения подойдёт и сколько он будет стоить.'
+}

@@ -1,9 +1,17 @@
 import Image from 'next/image'
+import ArticleSummary from '@/components/sections/shared/ArticleSummary'
+import ArticlePrices from '@/components/sections/shared/ArticlePrices'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import BlogBreadcrumbs from '@/components/ui/BlogBreadcrumbs'
 import { BLOG_ROUTES, ROUTES } from '@/config/routes'
-import { PUBLISHED, URL_PATH, COVER_ALT, coverImage } from './constants'
+import {
+  PUBLISHED,
+  URL_PATH,
+  COVER_ALT,
+  coverImage,
+  MODIFIED
+} from './constants'
 import {
   jsonLd,
   SRC,
@@ -13,11 +21,13 @@ import {
   notNeeded,
   beforeAfter,
   moveSteps,
-  faq
+  faq,
+  summary,
+  priceServices,
+  articleOffer
 } from '@/common/data/pages/blog/perenos-sayta-na-vydelennyy-server'
 
-const linkCls =
-  'text-ink hover:text-mute underline underline-offset-2'
+const linkCls = 'text-ink hover:text-mute underline underline-offset-2'
 
 const tableCard = {
   border: '1px solid #e5e5e5',
@@ -119,6 +129,8 @@ export function PerenosSaytaNaVydelennyyServerPage() {
               убивает.
             </p>
           </header>
+
+          <ArticleSummary points={summary} modified={MODIFIED} />
 
           <figure
             className='mb-14 overflow-hidden'
@@ -337,6 +349,8 @@ export function PerenosSaytaNaVydelennyyServerPage() {
                 </a>
               </div>
             </section>
+
+            <ArticlePrices services={priceServices} offer={articleOffer} />
 
             <section>
               <h2 className='text-2xl font-medium text-ink mb-6'>
