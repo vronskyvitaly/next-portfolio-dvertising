@@ -188,7 +188,7 @@ export function PrivacyPolicy({ config }: { config: SiteLegalConfig }) {
           Перечень используемых cookie приведён в{" "}
           <Link
             href={LEGAL_ROUTES.cookiePolicy}
-            className="font-medium text-neutral-900 underline underline-offset-4 hover:no-underline dark:text-neutral-100"
+            className="font-medium text-ink underline underline-offset-4 hover:no-underline"
           >
             Политике использования cookie-файлов
           </Link>
@@ -216,7 +216,7 @@ export function PrivacyPolicy({ config }: { config: SiteLegalConfig }) {
           Отзыв согласия осуществляется в порядке, предусмотренном{" "}
           <Link
             href={LEGAL_ROUTES.personalDataConsent}
-            className="font-medium text-neutral-900 underline underline-offset-4 hover:no-underline dark:text-neutral-100"
+            className="font-medium text-ink underline underline-offset-4 hover:no-underline"
           >
             Согласием на обработку персональных данных
           </Link>

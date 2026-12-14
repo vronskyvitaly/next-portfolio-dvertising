@@ -108,7 +108,7 @@ export function PersonalDataConsent({ config }: { config: SiteLegalConfig }) {
           с настоящим Согласием и{" "}
           <Link
             href={LEGAL_ROUTES.privacyPolicy}
-            className="font-medium text-neutral-900 underline underline-offset-4 hover:no-underline dark:text-neutral-100"
+            className="font-medium text-ink underline underline-offset-4 hover:no-underline"
           >
             Политикой конфиденциальности
           </Link>
