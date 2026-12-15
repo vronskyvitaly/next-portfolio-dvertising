@@ -15,7 +15,7 @@ export default function Services() {
             href={ROUTES.prices}
             className='inline-flex items-center h-12 px-5 rounded-full border-[1.5px] border-ink text-sm font-medium whitespace-nowrap transition-colors hover:bg-ink hover:text-white'
           >
-            Цены и сроки
+            Смотреть все цены
           </Link>
         }
       >

@@ -22,7 +22,7 @@ export default function Faq() {
           href={ROUTES.services}
           className='mt-6 inline-flex items-center h-12 px-6 rounded-full border-[1.5px] border-ink font-medium transition-colors hover:bg-ink hover:text-white'
         >
-          Все цены и сроки
+          Цены и сроки создания сайтов
         </Link>
       </div>
 
